@@ -1,0 +1,13 @@
+<%- include('top') %>
+<h1><%= t('Messages') %></h1>
+<% if (!rows.length) { %><p class="empty"><%= t('No messages.') %></p><% } %>
+<% rows.forEach(m => { %>
+  <article class="row">
+    <strong><%= m.name %></strong> <span class="meta"><%= m.contact %> (<%= m.created_at %> UTC)</span>
+    <p class="pre"><%= m.body %></p>
+    <details><summary><%= t('Delete') %></summary>
+      <form method="post" action="/admin/messages/<%= m.id %>/delete"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="danger"><%= t('Confirm delete') %></button></form>
+    </details>
+  </article>
+<% }) %>
+</main></body></html>

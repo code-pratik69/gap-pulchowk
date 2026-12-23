@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <h1><%= t('Events') %></h1>
+  <% if (!years.size) { %><p class="empty"><%= t('Events will be added soon.') %></p><% } %>
+  <% for (const [year, posts] of years) { %>
+    <section class="year">
+      <h2><%= year ? num(year) : t('Undated') %></h2>
+      <%- include('partials/events', { posts }) %>
+    </section>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,8 @@
+<div class="grid photos">
+  <% photos.forEach(ph => { %>
+    <figure>
+      <a href="/uploads/<%= ph.photo %>"><img src="/uploads/<%= ph.photo %>" alt="<%= tr(ph, 'caption') || t('Photo') %>" loading="lazy"></a>
+      <% if (ph.caption) { %><figcaption><%= tr(ph, 'caption') %></figcaption><% } %>
+    </figure>
+  <% }) %>
+</div>

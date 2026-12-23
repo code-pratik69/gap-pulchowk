@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <h1><%= tr(c, 'name') %></h1>
+  <p class="lead pre"><%= tr(c, 'description') %></p>
+  <% if (!rows.length) { %><p class="empty"><%= t('Nothing here yet.') %></p><% } %>
+  <div class="grid events">
+    <% rows.forEach(r => { %>
+      <article class="event">
+        <% if (r.photo) { %><img src="/uploads/<%= r.photo %>" alt="" loading="lazy"><% } %>
+        <h3><%= tr(r, 'title') %></h3>
+        <% if (r.subtitle) { %><p class="meta"><%= tr(r, 'subtitle') %></p><% } %>
+        <p class="pre"><%= tr(r, 'description') %></p>
+        <% if (r.link) { %><p><a href="<%= r.link %>" rel="noopener nofollow"><%= t('Open link') %></a></p><% } %>
+      </article>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/foot') %>

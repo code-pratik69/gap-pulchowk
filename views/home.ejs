@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><%= tr(s, 'tagline') %></h1>
+      <p class="lead"><%= tr(s, 'about') %></p>
+      <p class="buttons"><a class="button" href="<%= u('/events') %>"><%= t('See our events') %></a><a class="button ghost" href="<%= u('/committees') %>"><%= t('Meet the committee') %></a></p>
+    </div>
+    <% if (s.hero_photo) { %><img class="hero-photo" src="/uploads/<%= s.hero_photo %>" alt=""><% } else { %><img class="hero-logo" src="/img/logo.png" alt="<%= t('GAP logo') %>" width="434" height="434"><% } %>
+  </div>
+  <img class="ridges" src="/img/ridges.svg" alt="">
+</section>
+
+<% if (current && members.length) { %>
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2><%= tr(current, 'name') %></h2><a href="<%= u('/committees') %>"><%= t('All committees') %></a></div>
+    <div class="people"><% members.forEach(p => { %><%- include('partials/person', { p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (posts.length) { %>
+<section class="wrap block">
+  <div class="section-head"><h2><%= t('Recent events') %></h2><a href="<%= u('/events') %>"><%= t('All events') %></a></div>
+  <%- include('partials/events', { posts }) %>
+</section>
+<% } %>
+
+<section class="wrap block">
+  <h2><%= t('Our three districts') %></h2>
+  <%- include('partials/district-cards') %>
+</section>
+
+<% if (places.length) { %>
+<section class="wrap block">
+  <div class="section-head"><h2><%= t('Places to visit') %></h2><a href="<%= u('/places') %>"><%= t('All places') %></a></div>
+  <%- include('partials/places', { places }) %>
+</section>
+<% } %>
+
+<% if (photos.length) { %>
+<section class="wrap block">
+  <div class="section-head"><h2><%= t('Gallery') %></h2><a href="<%= u('/gallery') %>"><%= t('All photos') %></a></div>
+  <%- include('partials/photos', { photos }) %>
+</section>
+<% } %>
+<%- include('partials/foot') %>

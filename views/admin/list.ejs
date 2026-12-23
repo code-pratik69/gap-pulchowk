@@ -1,0 +1,25 @@
+<%- include('top') %>
+<div class="section-head">
+  <h1><%= t(heading) %></h1>
+  <% if (canAdd) { %><a class="button" href="/admin/<%= key %>/new"><%= t('Add') %></a><% } %>
+</div>
+<% if (!rows.length) { %><p class="empty"><%= t('Nothing added yet.') %></p><% } %>
+<% rows.forEach(r => { %>
+  <div class="item">
+    <% if (r.photo) { %><img src="/uploads/<%= r.photo %>" alt="" loading="lazy"><% } %>
+    <div><a href="/admin/<%= key %>/<%= r.id %>"><%= r._title %></a><br><span class="meta"><%= r._sub || '' %></span></div>
+    <div class="actions">
+      <a href="/admin/<%= key %>/<%= r.id %>"><%= t('Edit') %></a>
+      <% if (canAdd) { %>
+      <details>
+        <summary><%= t('Delete') %></summary>
+        <form method="post" action="/admin/<%= key %>/<%= r.id %>/delete">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="danger"><%= t(key === 'committees' || key === 'categories' ? 'Delete with everything inside' : 'Confirm delete') %></button>
+        </form>
+      </details>
+      <% } %>
+    </div>
+  </div>
+<% }) %>
+</main></body></html>

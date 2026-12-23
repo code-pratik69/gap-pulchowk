@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<div class="wrap page contact">
+  <div>
+    <h1><%= t('Contact') %></h1>
+    <p><%= tr(s, 'address') %></p>
+    <% if (s.email) { %><p><a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %>
+    <% people.forEach(p => { %>
+      <div class="row">
+        <strong><%= tr(p, 'name') %></strong> <span class="meta"><%= tr(p, 'role') %></span><br>
+        <% if (p.phone) { %><a href="tel:<%= p.phone %>"><%= p.phone %></a><% } %>
+        <% if (p.email) { %> <a href="mailto:<%= p.email %>"><%= p.email %></a><% } %>
+      </div>
+    <% }) %>
+  </div>
+  <% if (isStatic) { %>
+    <div class="invite">
+      <h2><%= t('Send a message') %></h2>
+      <p><%= t('Write to us by email or on our Facebook page.') %></p>
+      <p class="buttons"><% if (s.email) { %><a class="button" href="mailto:<%= s.email %>"><%= t('Send an email') %></a><% } %><% if (s.facebook) { %><a class="button ghost" href="<%= s.facebook %>" rel="noopener">Facebook</a><% } %></p>
+    </div>
+  <% } else { %>
+  <form method="post" action="<%= u('/contact') %>" class="stack">
+    <h2><%= t('Send a message') %></h2>
+    <% if (ok) { %><p class="notice" role="status"><%= t('Message sent. Thank you.') %></p><% } %>
+    <% if (error) { %><p class="notice bad" role="alert"><%= t(error) %></p><% } %>
+    <label><%= t('Name') %><input name="name" required maxlength="100" autocomplete="name" value="<%= form.name || '' %>"></label>
+    <label><%= t('Phone or email') %><input name="contact" maxlength="150" value="<%= form.contact || '' %>"></label>
+    <label><%= t('Message') %><textarea name="body" rows="5" required maxlength="2000"><%= form.body || '' %></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div><button class="button"><%= t('Send message') %></button></div>
+  </form>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

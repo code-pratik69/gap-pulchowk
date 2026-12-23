@@ -1,0 +1,10 @@
+<div class="grid places">
+  <% places.forEach(p => { %>
+    <article class="event">
+      <% if (p.photo) { %><img src="/uploads/<%= p.photo %>" alt="" loading="lazy"><% } else { %><div class="no-photo d-<%= p.district %>" aria-hidden="true"><img src="/img/ridges.svg" alt=""></div><% } %>
+      <% if (p.photo && tr(p, 'photo_caption')) { %><small><%= tr(p, 'photo_caption') %></small><% } %>
+      <h3><a href="<%= u('/places/' + p.id) %>"><%= tr(p, 'name') %></a></h3>
+      <p><%= tr(p, 'description') %></p>
+    </article>
+  <% }) %>
+</div>

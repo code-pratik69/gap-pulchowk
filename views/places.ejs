@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <h1><%= t('Places to visit') %></h1>
+  <p class="lead"><%= t('Small stories from the hills of Gulmi, Arghakhanchi and Palpa, for your next trip home.') %></p>
+  <% if (!groups.length) { %><p class="empty"><%= t('Places will be added soon.') %></p><% } %>
+  <% if (groups.length > 1) { %><p class="jump"><% groups.forEach(({ d }) => { %><a href="#<%= d.slug %>"><%= tr(d, 'name') %></a><% }) %></p><% } %>
+  <% groups.forEach(({ d, places }) => { %>
+    <section class="year" id="<%= d.slug %>">
+      <h2><%= tr(d, 'name') %></h2>
+      <%- include('partials/places', { places }) %>
+    </section>
+  <% }) %>
+</div>
+<%- include('partials/foot') %>

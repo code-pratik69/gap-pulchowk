@@ -1,0 +1,15 @@
+<%- include('top') %>
+<h1><%= t('Facebook sync') %></h1>
+<p><%= t('New posts on the GAP Facebook page come to Events by themselves, with a short AI summary in English and Nepali.') %></p>
+<dl class="facts">
+  <div><dt>Facebook</dt><dd><%= t(st.facebook ? 'Connected' : 'Not connected') %></dd></div>
+  <div><dt><%= t('AI summary') %></dt><dd><%= t(st.ai ? 'Connected' : 'Not connected') %></dd></div>
+  <div><dt><%= t('Last checked') %></dt><dd><%= st.lastRun ? new Date(st.lastRun).toLocaleString('en-GB', { timeZone: 'Asia/Kathmandu', dateStyle: 'medium', timeStyle: 'short' }) : t('Never') %></dd></div>
+</dl>
+<% if (st.lastError) { %><p class="notice bad" role="alert"><%= st.lastError %></p><% } %>
+<% if (st.facebook) { %>
+  <form method="post" action="/admin/facebook"><p><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="button"><%= t('Check Facebook now') %></button></p></form>
+<% } else { %><p class="notice"><%= t('Follow "Facebook" in README.md to connect the page.') %></p><% } %>
+<% if (st.facebook && !st.ai) { %><p class="notice"><%= t('Without the AI key, posts arrive hidden and you write the summary yourself.') %></p><% } %>
+<p class="meta"><%= t('Greetings arrive hidden. Open one in Events and clear "Hide from the website" to show it. Edit or delete anything the AI got wrong; deleted posts do not come back.') %></p>
+</main></body></html>

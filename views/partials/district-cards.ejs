@@ -1,0 +1,10 @@
+<div class="districts">
+  <% districts.forEach(d => { %>
+    <a class="district d-<%= d.slug %>" href="<%= u('/districts/' + d.slug) %>">
+      <% if (d.photo) { %><img src="/uploads/<%= d.photo %>" alt="" loading="lazy"><% } %>
+      <h3><%= tr(d, 'name') %></h3>
+      <p><%= tr(d, 'description') %></p>
+      <span><%= t('Headquarters') %>: <%= tr(d, 'headquarters') %></span>
+    </a>
+  <% }) %>
+</div>

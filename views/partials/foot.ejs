@@ -1,0 +1,14 @@
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><img src="/img/logo.png" alt="" width="64" height="64"><p><strong><%= tr(s, 'site_name') %></strong><br><%= tr(s, 'address') %></p></div>
+    <p class="foot-links">
+      <% if (s.email) { %><a href="mailto:<%= s.email %>"><%= s.email %></a><% } %>
+      <% if (s.facebook) { %><a href="<%= s.facebook %>" rel="noopener">Facebook</a><% } %>
+      <% if (s.instagram) { %><a href="<%= s.instagram %>" rel="noopener">Instagram</a><% } %>
+      <% if (isAdmin) { %><a href="/admin"><%= t('Admin') %></a><% } %>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

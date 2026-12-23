@@ -1,0 +1,10 @@
+<article class="person">
+  <% if (p.photo) { %><img src="/uploads/<%= p.photo %>" alt="" width="112" height="112" loading="lazy"><% } else { %><div class="initial" aria-hidden="true"><%= Array.from(p.name)[0] %></div><% } %>
+  <h3><%= tr(p, 'name') %></h3>
+  <% if (p.position) { %><p class="role"><%= tr(p, 'position') %></p><% } %>
+  <% const facts = [tr(p, 'district_name'), p.faculty, p.batch].filter(Boolean); if (facts.length) { %><p class="meta"><%= facts.join(', ') %></p><% } %>
+  <% if (p.work || p.city) { %><p><%= [tr(p, 'work'), tr(p, 'city')].filter(Boolean).join(', ') %></p><% } %>
+  <% if (p.message) { %><p class="quote pre"><%= tr(p, 'message') %></p><% } %>
+  <% if (p.show_contact) { %><p class="meta"><%= [p.phone, p.email].filter(Boolean).join(', ') %></p><% } %>
+  <% if (p.link) { %><p><a href="<%= p.link %>" rel="noopener nofollow"><%= t('Profile') %></a></p><% } %>
+</article>

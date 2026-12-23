@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<article class="wrap page single">
+  <p><a href="<%= u('/events') %>"><%= t('All events') %></a></p>
+  <h1><%= tr(p, 'title') %></h1>
+  <% if (p.event_date) { %><time datetime="<%= p.event_date %>"><%= date(p.event_date) %></time><% } %>
+  <% if (p.photo) { %><img src="/uploads/<%= p.photo %>" alt=""><% } %>
+  <p class="lead pre"><%= tr(p, 'body') %></p>
+  <% if (p.link) { %><p><a class="button" href="<%= p.link %>" rel="noopener"><%= t(/facebook\.com/i.test(p.link) ? 'View on Facebook' : 'Open link') %></a></p><% } %>
+</article>
+<%- include('partials/foot') %>

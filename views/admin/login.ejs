@@ -1,0 +1,11 @@
+<%- include('top') %>
+<form method="post" action="/admin/login" class="stack login">
+  <h1><%= t('Admin login') %></h1>
+  <% if (error) { %><p class="notice bad" role="alert"><%= t(error) %></p><% } %>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label><%= t('Username') %><input name="username" required autocomplete="username"></label>
+  <label><%= t('Password') %><input type="password" name="password" required autocomplete="current-password"></label>
+  <div><button class="button"><%= t('Log in') %></button></div>
+  <p><a href="?lang=<%= lang === 'ne' ? 'en' : 'ne' %>"><%= lang === 'ne' ? 'English' : 'नेपाली' %></a></p>
+</form>
+</main></body></html>

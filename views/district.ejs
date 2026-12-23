@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <div class="district-hero d-<%= d.slug %>">
+    <h1><%= tr(d, 'name') %></h1>
+    <p class="lead pre"><%= tr(d, 'description') %></p>
+    <dl class="facts">
+      <div><dt><%= t('Headquarters') %></dt><dd><%= tr(d, 'headquarters') %></dd></div>
+      <div><dt><%= t('Area') %></dt><dd><%= tr(d, 'area') %></dd></div>
+      <div><dt><%= t('Population (2021)') %></dt><dd><%= tr(d, 'population') %></dd></div>
+    </dl>
+  </div>
+  <% if (d.photo) { %><img class="wide" src="/uploads/<%= d.photo %>" alt="<%= tr(d, 'name') %>"><% } %>
+  <% if (places.length) { %>
+    <h2><%= t('Places to visit') %></h2>
+    <%- include('partials/places', { places }) %>
+  <% } %>
+  <% if (photos.length) { %><h2><%= t('Photos') %></h2><%- include('partials/photos', { photos }) %><% } %>
+</div>
+<%- include('partials/foot') %>

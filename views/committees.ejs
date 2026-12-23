@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <h1><%= t('Committees') %></h1>
+  <% if (!list.length) { %><p class="empty"><%= t('Committee details will be added soon.') %></p><% } %>
+  <% if (list.length > 1) { %><p class="jump"><% list.forEach(c => { %><a href="#c<%= c.id %>"><%= tr(c, 'name') %></a><% }) %></p><% } %>
+  <% list.forEach(c => { %>
+    <section id="c<%= c.id %>" class="committee">
+      <h2><%= tr(c, 'name') %><% if (c.is_current) { %> <span class="tag"><%= t('Current') %></span><% } %></h2>
+      <% if (c.term) { %><p class="meta"><%= tr(c, 'term') %></p><% } %>
+      <% if (c.description) { %><p class="pre"><%= tr(c, 'description') %></p><% } %>
+      <div class="people"><% c.members.forEach(p => { %><%- include('partials/person', { p }) %><% }) %></div>
+      <% if (c.photo) { %><details class="poster"><summary><%= t('View poster') %></summary><img src="/uploads/<%= c.photo %>" alt="<%= tr(c, 'name') %>" loading="lazy"></details><% } %>
+    </section>
+  <% }) %>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,36 @@
+<%- include('top') %>
+<p><a href="<%= back %>"><%= t('Back') %></a></p>
+<h1><%= t(heading) %></h1>
+<form method="post" action="<%= action %>" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% if (fields.some(f => f.nepali)) { %><p class="meta"><%= t('Leave the Nepali box empty to show the English text on both versions.') %></p><% } %>
+  <% fields.forEach(f => { const v = row[f.name] ?? ''; %>
+    <% if (f.type === 'checkbox') { %>
+      <label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= v ? 'checked' : '' %>> <%= t(f.label) %></label>
+    <% } else if (f.type === 'photo') { %>
+      <label><%= t(f.label) %><%= multi ? ` (${t('up to 20 at once')})` : '' %>
+        <input type="file" name="<%= f.name %>" accept="image/jpeg,image/png,image/webp" <%= multi ? 'multiple' : '' %> <%= f.required && !v ? 'required' : '' %>></label>
+      <% if (v) { %>
+        <img class="preview" src="/uploads/<%= v %>" alt="<%= t('Current photo') %>">
+        <% if (!f.required) { %><label class="check"><input type="checkbox" name="remove_<%= f.name %>" value="1"> <%= t('Remove this photo') %></label><% } %>
+      <% } %>
+    <% } else { %>
+      <label><%= t(f.label) %><%= f.tag ? ` (${f.tag})` : '' %><%= f.required ? ' *' : '' %>
+        <% if (f.type === 'textarea') { %>
+          <textarea name="<%= f.name %>" rows="4" maxlength="5000"><%= v %></textarea>
+        <% } else if (f.type === 'select') { %>
+          <select name="<%= f.name %>" <%= f.required ? 'required' : '' %>>
+            <% f.choices.forEach(([val, text]) => { %><option value="<%= val %>" <%= String(v) === val ? 'selected' : '' %>><%= text %></option><% }) %>
+          </select>
+        <% } else { %>
+          <input type="<%= f.type === 'url' ? 'text' : f.type %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %>>
+        <% } %>
+      </label>
+    <% } %>
+  <% }) %>
+  <div class="buttons">
+    <button class="button"><%= t('Save') %></button>
+    <% if (addMore) { %><button class="button ghost" name="add_more" value="1"><%= t('Save and add another') %></button><% } %>
+  </div>
+</form>
+</main></body></html>

@@ -1,0 +1,7 @@
+<%- include('top') %>
+<h1><%= t('Dashboard') %></h1>
+<div class="stats">
+  <% counts.forEach(([k, n]) => { %><a href="/admin/<%= k %>"><b><%= num(n) %></b><%= t(resources[k].label) %></a><% }) %>
+  <a href="/admin/messages"><b><%= num(messages) %></b><%= t('Messages') %></a>
+</div>
+</main></body></html>

@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<div class="wrap page">
+  <h1><%= t('Alumni') %></h1>
+  <% if (!total) { %>
+    <div class="invite">
+      <h2><%= t('Were you part of GAP?') %></h2>
+      <p><%= t('Our alumni list is just starting. Send us your name, batch and current work, and we will add you.') %></p>
+      <a class="button" href="<%= u('/contact') %>"><%= t('Send your details') %></a>
+    </div>
+  <% } else { %>
+    <form class="filter" method="get">
+      <input type="search" name="q" value="<%= q %>" placeholder="<%= t('Name, batch, faculty or workplace') %>" aria-label="<%= t('Search') %>">
+      <select name="district" aria-label="<%= t('District') %>">
+        <option value=""><%= t('All districts') %></option>
+        <% districts.forEach(d => { %><option value="<%= d.slug %>" <%= district === d.slug ? 'selected' : '' %>><%= tr(d, 'name') %></option><% }) %>
+      </select>
+      <button class="button"><%= t('Search') %></button>
+    </form>
+    <% if (!rows.length) { %><p class="empty"><%= t('No one matches this search. Try a shorter name.') %></p><% } %>
+    <div class="people"><% rows.forEach(p => { %><%- include('partials/person', { p }) %><% }) %></div>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

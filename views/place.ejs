@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<article class="wrap page single place">
+  <p><a href="<%= u('/places') %>"><%= t('All places') %></a></p>
+  <h1><%= tr(p, 'name') %></h1>
+  <% if (d) { %><p class="meta"><a href="<%= u('/districts/' + d.slug) %>"><%= tr(d, 'name') %></a></p><% } %>
+  <% if (p.photo) { %>
+    <figure>
+      <img src="/uploads/<%= p.photo %>" alt="<%= tr(p, 'photo_caption') || tr(p, 'name') %>">
+      <% if (tr(p, 'photo_caption') || p.photo_credit) { %>
+        <figcaption>
+          <% if (tr(p, 'photo_caption')) { %><span><%= tr(p, 'photo_caption') %></span><% } %>
+          <% if (p.photo_credit) { %><span><%= t('Photo') %>: <% if (p.photo_link) { %><a href="<%= p.photo_link %>" rel="noopener"><%= p.photo_credit %></a><% } else { %><%= p.photo_credit %><% } %></span><% } %>
+        </figcaption>
+      <% } %>
+    </figure>
+  <% } %>
+  <p class="lead"><%= tr(p, 'description') %></p>
+  <div class="story pre"><%= tr(p, 'article') %></div>
+</article>
+<% if (more.length) { %>
+<section class="wrap block">
+  <h2><%= t('More places in this district') %></h2>
+  <%- include('partials/places', { places: more }) %>
+</section>
+<% } %>
+<%- include('partials/foot') %>

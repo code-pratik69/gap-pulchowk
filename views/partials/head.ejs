@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="disabled-adaptations" content="watch">
+  <meta name="theme-color" content="#123528">
+  <% const pageTitle = title ? `${t(title)} | ${tr(s, 'site_name')}` : `${tr(s, 'site_name')} | ${t('Gulmi Arghakhanchi Palpa students at Pulchowk Campus')}`;
+     const about = (locals.desc || tr(s, 'about')).replace(/\s+/g, ' ').slice(0, 300);
+     const picture = abs(locals.image || s.hero_photo ? `/uploads/${locals.image || s.hero_photo}` : '/img/logo.png');
+     const here = u(path), en = lang === 'ne' ? otherLang.split('?')[0] : here, ne = lang === 'ne' ? here : otherLang.split('?')[0]; %>
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= about %>">
+  <% if (locals.missing) { %><meta name="robots" content="noindex"><% } else { %>
+  <link rel="canonical" href="<%= abs(here) %>">
+  <link rel="alternate" hreflang="en" href="<%= abs(en) %>">
+  <link rel="alternate" hreflang="ne" href="<%= abs(ne) %>">
+  <link rel="alternate" hreflang="x-default" href="<%= abs(en) %>">
+  <% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= tr(s, 'site_name') %>">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= about %>">
+  <meta property="og:image" content="<%= picture %>">
+  <meta property="og:url" content="<%= abs(here) %>">
+  <meta name="twitter:card" content="summary">
+  <% if (s.google_verification) { %><meta name="google-site-verification" content="<%= s.google_verification %>"><% } %>
+  <% if (path === '/') { %><script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', name: s.site_name, url: abs('/') },
+    { '@type': 'Organization', name: s.site_name, alternateName: ['GAP', 'Gulmi Arghakhanchi Palpa Engineering Students’ Society'], url: abs('/'),
+      logo: abs('/img/logo.png'), email: s.email || undefined, sameAs: [s.facebook, s.instagram].filter(Boolean) }] }).replace(/</g, '\\u003c') %></script><% } %>
+  <link rel="stylesheet" href="/fonts/tiro/400.css">
+  <link rel="stylesheet" href="/fonts/anek/wght.css">
+  <link rel="icon" href="/img/logo.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main"><%= t('Skip to content') %></a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="<%= u('/') %>"><img src="/img/logo.png" alt="" width="48" height="48"><span><%= tr(s, 'site_name') %></span></a>
+    <a class="lang" href="<%= otherLang %>" lang="<%= lang === 'ne' ? 'en' : 'ne' %>"><%= lang === 'ne' ? 'English' : 'नेपाली' %></a>
+    <input type="checkbox" id="menu" class="menu-toggle">
+    <label for="menu" class="menu-button"><%= t('Menu') %></label>
+    <nav>
+      <% const items = [['/events', 'Events'], ['/committees', 'Committees'], ['/alumni', 'Alumni'], ['/districts', 'Districts'], ['/places', 'Places']];
+         if (hasGallery) items.push(['/gallery', 'Gallery']);
+         categories.forEach(c => items.push([`/c/${c.id}`, tr(c, 'name')]));
+         items.push(['/contact', 'Contact']);
+         items.forEach(([href, text]) => { %>
+        <a href="<%= u(href) %>" <% if (path.startsWith(href)) { %>aria-current="page"<% } %>><%= t(text) %></a>
+      <% }) %>
+    </nav>
+  </div>
+</header>
+<main id="main">

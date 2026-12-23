@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title><%= t('GAP admin') %></title>
+  <link rel="stylesheet" href="/fonts/tiro/400.css">
+  <link rel="stylesheet" href="/fonts/anek/wght.css">
+  <link rel="icon" href="/img/logo.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+<% if (user) { %>
+<aside>
+  <div class="section-head"><a class="brand" href="/admin"><%= t('GAP admin') %></a><a class="lang" href="?lang=<%= lang === 'ne' ? 'en' : 'ne' %>"><%= lang === 'ne' ? 'English' : 'नेपाली' %></a></div>
+  <nav>
+    <% Object.entries(resources).forEach(([k, r]) => { %><a href="/admin/<%= k %>" <%= path.startsWith('/' + k) ? 'aria-current=page' : '' %>><%= t(r.label) %></a><% }) %>
+    <% [['districts', 'Districts'], ['messages', 'Messages'], ['facebook', 'Facebook sync'], ['settings', 'Site settings'], ['account', 'Account']].forEach(([k, label]) => { %><a href="/admin/<%= k %>" <%= path.startsWith('/' + k) ? 'aria-current=page' : '' %>><%= t(label) %></a><% }) %>
+    <a href="/"><%= t('View site') %></a>
+  </nav>
+  <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish"><%= t('Log out') %></button></form>
+</aside>
+<% } %>
+<main>
+<% if (locals.canUndo) { %><form method="post" action="/admin/undo" class="notice undo"><input type="hidden" name="_csrf" value="<%= csrf %>"><span><%= t('You can take back the last change on this page.') %></span> <button class="button ghost"><%= t('Undo') %></button></form><% } %>
+<% if (locals.saved) { %><p class="notice" role="status"><%= t('Saved.') %></p><% } %>
