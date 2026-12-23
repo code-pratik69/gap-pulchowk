@@ -176,6 +176,14 @@ h3{font-size:1.2rem}
 .place figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;color:var(--muted);font-size:.92rem;margin-top:8px}
 .story{max-width:66ch;font-size:1.12rem;line-height:1.75}
 
+/* Alumni */
+.name-list{list-style:none;margin:12px 0 0;padding:0;font-size:1.1rem}
+.name-list.columns{margin-bottom:clamp(36px,5vw,56px)}
+.name-list li{padding:9px 0 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.name-list.columns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:0 32px}
+.by-district{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px 32px}
+.by-district h3{margin:0}
+
 /* Districts */
 .districts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:20px}
 .district{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2.6vw,28px);border-radius:16px;color:var(--ink);text-decoration:none}
