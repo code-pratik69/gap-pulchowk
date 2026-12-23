@@ -14,6 +14,8 @@ const upload = multer({
 async function savePhoto(file) {
   const name = `${crypto.randomUUID()}.webp`;
   try {
+    const { format } = await sharp(file.buffer).metadata();
+    if (!['jpeg', 'png', 'webp'].includes(format)) throw new TypeError();
     await sharp(file.buffer, { limitInputPixels: 50_000_000 })
       .rotate()
       .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })

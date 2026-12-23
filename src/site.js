@@ -140,6 +140,7 @@ module.exports = lang => {
     if (b.website) return res.redirect(`${prefix}/contact?sent=1`); // honeypot for bots
     if (!form.name || !form.body) return contactPage(res.status(400), { error: 'Enter both your name and a message.', form });
     const now = Date.now();
+    if (sent.size > 5000) for (const [ip, x] of sent) if (now - x.at(-1) >= 3600_000) sent.delete(ip);
     const recent = (sent.get(req.ip) || []).filter(x => now - x < 3600_000);
     if (recent.length >= 5) return contactPage(res.status(429), { error: 'Too many messages. Try again in an hour.', form });
     sent.set(req.ip, [...recent, now]);

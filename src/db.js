@@ -116,6 +116,9 @@ function photo(value) {
   fs.copyFileSync(from, path.join(UPLOAD_DIR, file));
   return file;
 }
+// Only web links are allowed: a "javascript:" link would run code in the visitor's browser.
+const safeUrl = v => { const s = String(v ?? '').trim(); return !s || /^https?:\/\//i.test(s) ? s : /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(s) ? '' : `https://${s}`; };
+const LINKS = ['link', 'photo_link', 'facebook', 'instagram'];
 // Keeps only real columns, so a missing or extra field in a file never stops the site.
 function add(table, values, required) {
   if (required && !String(values[required] ?? '').trim()) { console.error(`Skipped an entry without ${required} in ${table}`); return null; }
@@ -124,7 +127,7 @@ function add(table, values, required) {
   for (const c of columns) {
     const v = values[c];
     if (v === undefined || v === null) continue;
-    row[c] = c === 'photo' ? photo(v) : typeof v === 'boolean' ? Number(v) : typeof v === 'object' ? JSON.stringify(v) : v;
+    row[c] = c === 'photo' ? photo(v) : LINKS.includes(c) ? safeUrl(v) : typeof v === 'boolean' ? Number(v) : typeof v === 'object' ? JSON.stringify(v) : v;
   }
   return insert(table, row).lastInsertRowid;
 }
@@ -132,7 +135,7 @@ const ordinal = n => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st',
 
 if (!get('SELECT 1 FROM districts')) for (const d of read('districts.json')) add('districts', d, 'slug');
 for (const [k, v] of Object.entries(read('settings.json'))) {
-  run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', k, k === 'hero_photo' ? photo(v) : String(v ?? ''));
+  run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', k, k === 'hero_photo' ? photo(v) : LINKS.includes(k) ? safeUrl(v) : String(v ?? ''));
 }
 if (process.env.SEED !== '0') {
   if (!get('SELECT 1 FROM committees')) {
@@ -171,4 +174,4 @@ function ensureAdmin() {
     : `Admin user "${username}" created.`);
 }
 
-module.exports = { db, all, get, run, insert, BILINGUAL, ensureAdmin, DATA_DIR, UPLOAD_DIR };
+module.exports = { db, all, get, run, insert, BILINGUAL, ensureAdmin, safeUrl, DATA_DIR, UPLOAD_DIR };

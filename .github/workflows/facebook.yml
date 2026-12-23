@@ -12,24 +12,25 @@ jobs:
   import:
     runs-on: ubuntu-latest
     env:
-      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      READY: ${{ secrets.FB_PAGE_TOKEN != '' }}
     steps:
-      - if: env.FB_PAGE_TOKEN == ''
+      - if: env.READY != 'true'
         run: echo "Add the FB_PAGE_TOKEN secret to turn this on (see README)."
-      - if: env.FB_PAGE_TOKEN != ''
-        uses: actions/checkout@v4
-      - if: env.FB_PAGE_TOKEN != ''
-        uses: actions/setup-node@v4
+      - if: env.READY == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: env.READY == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: npm }
-      - if: env.FB_PAGE_TOKEN != ''
-        run: npm ci
-      - if: env.FB_PAGE_TOKEN != ''
+      - if: env.READY == 'true'
+        run: npm ci --ignore-scripts
+      - if: env.READY == 'true'
         id: import
         run: node scripts/facebook-import.js
         env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       # Runs after a partly failed import too, so that finished posts are kept
-      - if: always() && env.FB_PAGE_TOKEN != ''
+      - if: always() && env.READY == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

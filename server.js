@@ -28,6 +28,7 @@ app.use((req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   });
+  if (production) res.set('Strict-Transport-Security', 'max-age=15552000');
   next();
 });
 

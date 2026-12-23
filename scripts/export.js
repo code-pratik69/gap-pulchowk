@@ -49,7 +49,10 @@ const server = app.listen(0, async () => {
     fs.mkdirSync(path.join(OUT, 'uploads'), { recursive: true });
     for (const f of fs.readdirSync(UPLOAD_DIR)) {
       const from = path.join(UPLOAD_DIR, f), to = path.join(OUT, 'uploads', f);
-      try { await sharp(from).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).toFile(to); }
+      try {
+        if (!['jpeg', 'png', 'webp'].includes((await sharp(from).metadata()).format)) throw new Error('not a JPG, PNG or WEBP');
+        await sharp(from).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).toFile(to);
+      }
       catch (e) { console.error(`Unreadable photo ${f}: ${e.message}`); }
     }
     for (const [name, pkg] of [['tiro', '@fontsource/tiro-devanagari-hindi'], ['anek', '@fontsource-variable/anek-devanagari']]) {

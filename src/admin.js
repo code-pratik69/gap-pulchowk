@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { db, all, get, run, insert } = require('./db');
+const { db, all, get, run, insert, safeUrl } = require('./db');
 const { resources, districts, settings } = require('./resources');
 const { upload, savePhoto, removeIfUnused } = require('./uploads');
 const i18n = require('./i18n');
@@ -9,6 +9,7 @@ const facebook = require('./facebook');
 const undo = require('./undo');
 
 const router = express.Router();
+const NO_USER = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 12); // makes a wrong username as slow as a wrong password
 const attempts = new Map(); // ip -> { count, until }
 const WINDOW = 15 * 60 * 1000;
 const fail = message => Object.assign(new Error(message), { status: 400 });
@@ -33,11 +34,13 @@ router.get('/login', (req, res) => res.render('admin/login', { error: '' }));
 
 router.post('/login', express.urlencoded({ extended: false }), checkCsrf, (req, res) => {
   const now = Date.now();
+  if (attempts.size > 5000) for (const [ip, x] of attempts) if (x.until < now) attempts.delete(ip);
   let a = attempts.get(req.ip);
   if (!a || a.until < now) a = { count: 0, until: now + WINDOW };
   if (a.count >= 8) return res.status(429).render('admin/login', { error: 'Too many wrong attempts. Try again in 15 minutes.' });
   const user = get('SELECT * FROM admins WHERE username = ?', String(req.body.username || ''));
-  if (!user || !bcrypt.compareSync(String(req.body.password || ''), user.password_hash)) {
+  const match = bcrypt.compareSync(String(req.body.password || ''), user ? user.password_hash : NO_USER);
+  if (!user || !match) {
     a.count++;
     attempts.set(req.ip, a);
     return res.status(401).render('admin/login', { error: 'Wrong username or password.' });
@@ -80,7 +83,6 @@ router.get('/', (req, res) => res.render('admin/dashboard', {
 }));
 
 const clean = v => (typeof v === 'string' ? v : '').replace(/\r\n/g, '\n').trim().slice(0, 5000);
-const safeUrl = v => (v === '' || /^https?:\/\//i.test(v) ? v : `https://${v}`);
 const fileFor = (req, name) => (req.files || []).filter(x => x.fieldname === name);
 
 router.get('/settings', (req, res) => {

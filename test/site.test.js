@@ -222,6 +222,13 @@ test('Facebook posts are imported once, summarised, and greetings stay hidden', 
   delete process.env.FB_PAGE_TOKEN;
 });
 
+test('only web links are accepted', () => {
+  const { safeUrl } = require('../src/db');
+  for (const bad of ['javascript:alert(1)', ' JavaScript:alert(1)', 'data:text/html,x', 'vbscript:x']) assert.strictEqual(safeUrl(bad), '', bad);
+  assert.strictEqual(safeUrl('www.facebook.com/x'), 'https://www.facebook.com/x');
+  assert.strictEqual(safeUrl('https://a.b'), 'https://a.b');
+});
+
 test('GitHub import writes new posts as content files, once', async () => {
   const { execFileSync } = require('node:child_process');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gap-content-'));
