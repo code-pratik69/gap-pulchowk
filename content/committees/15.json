@@ -14,7 +14,10 @@
       "name": "Pratik Singh Thapa",
       "name_ne": "",
       "position": "Vice-President",
-      "photo": "/photos/pratik.jpg"
+      "photo": "/photos/pratik.jpg",
+      "batch": "2081",
+      "faculty": "Bachelors in Computer Engineering",
+      "district": "gulmi"
     },
     {
       "name": "Kaushal Ghimire",
