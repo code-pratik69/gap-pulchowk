@@ -168,6 +168,7 @@ h3{font-size:1.2rem}
 .facts dd{margin:0;font-weight:600;font-size:1.2rem}
 .wide{width:100%;max-height:520px;object-fit:cover;border-radius:16px;margin-bottom:32px}
 .invite{padding:clamp(18px,4vw,48px);border-radius:16px;background:var(--lime)}
+.invite.after{margin-top:clamp(36px,6vw,64px)}
 .invite p{max-width:52ch}
 
 /* Forms */

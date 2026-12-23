@@ -35,6 +35,7 @@ const ne = {
   'Public holiday': 'सार्वजनिक बिदा', 'Holiday for some': 'केहीलाई बिदा', 'GAP event': 'GAP इभेन्ट', 'Campus and exams': 'क्याम्पस र परीक्षा', 'Festival': 'चाडपर्व', 'Special day': 'विशेष दिन',
   'Festival dates can change. Eid and a few other days are decided closer to the time, so check the official notice.': 'चाडपर्वको मिति फेरिन सक्छ। इद लगायत केही दिनको मिति पछि मात्र तोकिन्छ, त्यसैले आधिकारिक सूचना हेर्नुहोस्।',
   'Class and exam dates are revised often:': 'कक्षा र परीक्षाको मिति बारम्बार फेरिन्छ:', 'see the latest IOE academic calendar': 'IOE को पछिल्लो शैक्षिक पात्रो हेर्नुहोस्',
+  'Pulchowk graduates from Gulmi, Arghakhanchi and Palpa.': 'पुल्चोक क्याम्पस पढेका गुल्मी, अर्घाखाँची र पाल्पाका विद्यार्थी।', 'Did you study at Pulchowk?': 'तपाईं पनि पुल्चोक पढ्नुभएको हो?',
   'Undo': 'फर्काउने', 'You can take back the last change on this page.': 'यो पेजको अन्तिम परिवर्तन फर्काउन मिल्छ।', 'Google Search Console code': 'Google Search Console को कोड',
   'Gulmi Arghakhanchi Palpa students at Pulchowk Campus': 'पुल्चोक क्याम्पसका गुल्मी अर्घाखाँची पाल्पा विद्यार्थी',
   'Saved.': 'सेभ भयो।', 'Save': 'सेभ', 'Save and add another': 'सेभ गरेर अर्को थप्ने', 'Add': 'थप्ने', 'Edit': 'सम्पादन', 'Delete': 'हटाउने',
