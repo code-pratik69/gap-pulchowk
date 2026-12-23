@@ -30,7 +30,7 @@ const multipart = (data, files = []) => {
 };
 
 test('public pages load', async () => {
-  for (const u of ['/', '/committees', '/alumni', '/events', '/districts', '/ne', '/ne/events', '/ne/committees', '/ne/contact', '/gallery', '/places', '/ne/places', '/contact', '/districts/gulmi', '/districts/palpa', '/districts/arghakhanchi']) {
+  for (const u of ['/', '/committees', '/alumni', '/events', '/districts', '/ne', '/ne/events', '/ne/committees', '/ne/contact', '/gallery', '/places', '/ne/places', '/calendar', '/ne/calendar', '/contact', '/districts/gulmi', '/districts/palpa', '/districts/arghakhanchi']) {
     assert.strictEqual((await req(u)).status, 200, u);
   }
 });
@@ -249,4 +249,15 @@ test('GitHub import writes new posts as content files, once', async () => {
   assert.ok(e.hidden === false && e.title_ne === 'रोबोटिक्स' && fs.existsSync(path.join(dir, e.photo)));
   assert.match(go(), /0 new posts/);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('the Nepali calendar matches known dates', () => {
+  const { load } = require('../src/calendar');
+  const [y] = load([{ id: 1, title: 'X', event_date: '2027-01-15' }]);
+  assert.strictEqual(y.months.flatMap(m => m.weeks.flat().filter(Boolean)).length, 365);
+  assert.ok(y.months[9].first === '2027-01-15' && y.months[11].last === '2027-04-13');
+  const magh1 = y.months[9].weeks[0].find(Boolean);
+  assert.strictEqual(y.months[9].weeks[0].indexOf(magh1), 5, 'Magh 1 is a Friday');
+  assert.deepStrictEqual(magh1.on.map(o => o.kind), ['holiday', 'gap']);
+  assert.ok(y.months[6].occasions.some(o => o.title === 'Dashain holiday'), 'a holiday that started last month is still listed');
 });

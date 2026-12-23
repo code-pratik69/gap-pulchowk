@@ -45,7 +45,7 @@
     <input type="checkbox" id="menu" class="menu-toggle">
     <label for="menu" class="menu-button"><%= t('Menu') %></label>
     <nav>
-      <% const items = [['/events', 'Events'], ['/committees', 'Committees'], ['/alumni', 'Alumni'], ['/districts', 'Districts'], ['/places', 'Places']];
+      <% const items = [['/events', 'Events'], ['/committees', 'Committees'], ['/alumni', 'Alumni'], ['/districts', 'Districts'], ['/places', 'Places'], ['/calendar', 'Calendar']];
          if (hasGallery) items.push(['/gallery', 'Gallery']);
          categories.forEach(c => items.push([`/c/${c.id}`, tr(c, 'name')]));
          items.push(['/contact', 'Contact']);

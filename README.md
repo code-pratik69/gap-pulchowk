@@ -59,6 +59,10 @@ https://platform.claude.com मा खाता र API key बनाउनु�
 
 Repository सार्वजनिक छ, त्यसैले Hidden राखेको सामग्री पनि GitHub मा देखिन्छ। निजी फोन नम्बर वा गोप्य कुरा नराख्नुहोस्।
 
+## नेपाली पात्रो
+बिदा र चाडपर्व एडमिनको "Calendar 2083" मा छन्, मिति AD मा राख्ने। GAP का इभेन्ट Events बाट आफैँ आउँछन्।
+नयाँ वर्षका लागि `content/calendar/2084.json` चाहिन्छ (वैशाख १ को AD मिति, १२ महिनाका दिन र बिदा)।
+
 ## निःशुल्क फेसबुक अटोमेसन
 `.github/workflows/facebook.yml` ले करिब १५ मिनेटमा एकपटक पेज जाँच्छ। चलाउन Settings > Secrets and variables > Actions मा दुई secret चाहिन्छ:
 - `GEMINI_API_KEY`: https://aistudio.google.com/apikey बाट, निःशुल्क, कार्ड चाहिँदैन

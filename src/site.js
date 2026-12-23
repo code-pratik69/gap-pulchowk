@@ -1,6 +1,7 @@
 const express = require('express');
 const { all, get, run } = require('./db');
 const i18n = require('./i18n');
+const calendar = require('./calendar');
 
 const sent = new Map(); // ip -> timestamps, for the contact form
 const EVENT_ORDER = "ORDER BY event_date = '', event_date DESC, id DESC";
@@ -34,7 +35,7 @@ module.exports = lang => {
   if (lang === 'en') {
     router.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${res.locals.abs('/sitemap.xml')}\n`));
     router.get('/sitemap.xml', (req, res) => {
-      const pages = ['/', '/events', '/committees', '/alumni', '/districts', '/places', '/contact',
+      const pages = ['/', '/events', '/committees', '/alumni', '/districts', '/places', '/calendar', '/contact',
         ...(res.locals.hasGallery ? ['/gallery'] : []),
         ...res.locals.districts.map(d => `/districts/${d.slug}`),
         ...res.locals.categories.map(c => `/c/${c.id}`),
@@ -101,6 +102,11 @@ module.exports = lang => {
     });
   });
 
+  router.get('/calendar', (req, res) => {
+    const { load, ...names } = calendar;
+    res.render('calendar', { title: 'Nepali calendar', desc: res.locals.t('Public holidays, festivals and GAP events in one place.'),
+      years: load(all('SELECT * FROM posts WHERE hidden = 0')), ...names });
+  });
   router.get('/places', (req, res) => {
     const rows = all('SELECT * FROM places ORDER BY sort_order, id');
     res.render('places', { title: 'Places to visit',

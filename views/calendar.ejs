@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<% const L = lang === 'ne' ? 1 : 0;
+   const adDate = iso => `${num(Number(iso.slice(8)))} ${AD[Number(iso.slice(5, 7)) - 1][L]}`;
+   const bsDate = b => b ? `${MONTHS[b.month][L]} ${num(b.day)}` : ''; %>
+<div class="wrap page calendar" id="calendar">
+  <h1><%= t('Nepali calendar') %> <%= years.map(y => num(y.year)).join(', ') %></h1>
+  <p class="lead"><%= t('Public holidays, festivals and GAP events in one place.') %></p>
+  <section class="next" hidden>
+    <h2><%= t('Coming up') %></h2>
+    <ul class="occasions"></ul>
+  </section>
+  <p class="kinds">
+    <% KINDS.forEach(([k, label]) => { if (years.some(y => y.months.some(m => m.occasions.some(o => o.kind === k)))) { %><button type="button" class="kind k-<%= k %>" data-kind="<%= k %>" aria-pressed="false"><%= t(label) %></button><% } }) %>
+  </p>
+  <% years.forEach(y => { %>
+    <p class="jump months"><% y.months.forEach(m => { %><a href="#m<%= y.year %>-<%= m.index + 1 %>"><%= MONTHS[m.index][L] %></a><% }) %></p>
+    <% y.months.forEach(m => { %>
+      <section class="month" id="m<%= y.year %>-<%= m.index + 1 %>" data-first="<%= m.first %>" data-last="<%= m.last %>">
+        <div>
+          <h2><%= MONTHS[m.index][L] %> <%= num(y.year) %></h2>
+          <p class="meta"><%= adDate(m.first) %> <%= num(m.first.slice(0, 4)) %> <%= t('to') %> <%= adDate(m.last) %> <%= num(m.last.slice(0, 4)) %></p>
+          <table>
+            <thead><tr><% WEEK.forEach(w => { %><th scope="col"><%= w[L] %></th><% }) %></tr></thead>
+            <tbody>
+              <% m.weeks.forEach(w => { %><tr><% w.forEach(c => { if (!c) { %><td class="off"></td><% } else { %><td data-date="<%= c.iso %>" data-kinds="<%= c.on.map(o => o.kind).join(' ') %>" class="<%= c.on.length ? 'k-' + KINDS.find(([k]) => c.on.some(o => o.kind === k))[0] : '' %>"<% if (c.on.length) { %> title="<%= c.on.map(o => tr(o, 'title')).join(', ') %>"<% } %>><b><%= num(c.day) %></b><small><%= c.ad === 1 ? `${AD[c.adMonth][L]} ` : '' %><%= num(c.ad) %></small></td><% } }) %></tr><% }) %>
+            </tbody>
+          </table>
+        </div>
+        <ul class="occasions">
+          <% if (!m.occasions.length) { %><li class="empty"><%= t('Nothing listed this month.') %></li><% } %>
+          <% m.occasions.forEach(o => { const range = o.end !== o.date; %>
+            <li data-kind="<%= o.kind %>" data-date="<%= o.date %>" data-end="<%= o.end %>">
+              <span class="dot k-<%= o.kind %>"></span>
+              <div>
+                <strong><% if (o.href) { %><a href="<%= u(o.href) %>"><%= tr(o, 'title') %></a><% } else { %><%= tr(o, 'title') %><% } %></strong>
+                <span class="meta"><%= bsDate(o.bs) || adDate(o.date) %><%= range ? ` ${t('to')} ${bsDate(o.bsEnd) || adDate(o.end)}` : '' %> (<%= adDate(o.date) %><%= range ? ` ${t('to')} ${adDate(o.end)}` : '' %>)</span>
+                <span class="meta"><%= t(KINDS.find(([k]) => k === o.kind)[1]) %><%= tr(o, 'note') ? `: ${tr(o, 'note')}` : '' %></span>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    <% }) %>
+  <% }) %>
+  <p class="meta source"><%= t('Festival dates can change. Eid and a few other days are decided closer to the time, so check the official notice.') %>
+    <%= t('Class and exam dates are revised often:') %> <a href="https://ioe.tu.edu.np/downloads?category=344" rel="noopener"><%= t('see the latest IOE academic calendar') %></a></p>
+</div>
+<script src="/calendar.js" defer></script>
+<%- include('partials/foot') %>

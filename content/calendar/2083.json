@@ -1,0 +1,587 @@
+{
+  "year": 2083,
+  "start": "2026-04-14",
+  "months": [
+    31,
+    31,
+    32,
+    31,
+    31,
+    31,
+    30,
+    29,
+    30,
+    29,
+    30,
+    30
+  ],
+  "occasions": [
+    {
+      "date": "2026-04-14",
+      "end": "",
+      "kind": "holiday",
+      "title": "Nepali New Year 2083",
+      "title_ne": "नयाँ वर्ष २०८३",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-04-17",
+      "end": "",
+      "kind": "festival",
+      "title": "Mata Tirtha Aunsi, Mother's Day",
+      "title_ne": "मातातीर्थ औँसी, आमाको मुख हेर्ने दिन",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-04-18",
+      "end": "",
+      "kind": "festival",
+      "title": "Matsyendranath Rath Yatra begins",
+      "title_ne": "मत्स्येन्द्रनाथ रथयात्रा आरम्भ",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-04-20",
+      "end": "",
+      "kind": "festival",
+      "title": "Akshaya Tritiya",
+      "title_ne": "अक्षय तृतीया",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-04-24",
+      "end": "",
+      "kind": "day",
+      "title": "Loktantra Day",
+      "title_ne": "लोकतन्त्र दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-05-01",
+      "end": "",
+      "kind": "holiday",
+      "title": "Buddha Jayanti, Ubhauli",
+      "title_ne": "बुद्ध जयन्ती, उभौली पर्व",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-05-01",
+      "end": "",
+      "kind": "holiday",
+      "title": "International Labour Day",
+      "title_ne": "विश्व मजदुर दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-05-29",
+      "end": "",
+      "kind": "holiday",
+      "title": "Republic Day",
+      "title_ne": "गणतन्त्र दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-06-14",
+      "end": "",
+      "kind": "day",
+      "title": "World Blood Donor Day",
+      "title_ne": "विश्व रक्तदान दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-06-20",
+      "end": "",
+      "kind": "festival",
+      "title": "Sithi Nakha",
+      "title_ne": "सिथि नखः",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-06-29",
+      "end": "",
+      "kind": "day",
+      "title": "National Paddy Day, Asar 15",
+      "title_ne": "राष्ट्रिय धान दिवस, असार १५",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-07-13",
+      "end": "",
+      "kind": "day",
+      "title": "Bhanu Jayanti",
+      "title_ne": "भानु जयन्ती",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-07-29",
+      "end": "",
+      "kind": "festival",
+      "title": "Guru Purnima",
+      "title_ne": "गुरु पूर्णिमा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-07-31",
+      "end": "",
+      "kind": "day",
+      "title": "Kheer day, Saun 15",
+      "title_ne": "खीर खाने दिन, साउन १५",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-08-17",
+      "end": "",
+      "kind": "festival",
+      "title": "Nag Panchami",
+      "title_ne": "नाग पञ्चमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-08-28",
+      "end": "",
+      "kind": "holiday",
+      "title": "Raksha Bandhan, Janai Purnima",
+      "title_ne": "रक्षाबन्धन, जनै पूर्णिमा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-08-29",
+      "end": "",
+      "kind": "some",
+      "title": "Gai Jatra",
+      "title_ne": "गाईजात्रा",
+      "note": "Kathmandu Valley and the Newar community",
+      "note_ne": "काठमाडौँ उपत्यका र नेवार समुदाय"
+    },
+    {
+      "date": "2026-09-04",
+      "end": "",
+      "kind": "holiday",
+      "title": "Krishna Janmashtami",
+      "title_ne": "श्रीकृष्ण जन्माष्टमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-09-04",
+      "end": "",
+      "kind": "some",
+      "title": "Gaura Parva",
+      "title_ne": "गौरा पर्व",
+      "note": "Where it is observed",
+      "note_ne": "मनाइने क्षेत्रमा"
+    },
+    {
+      "date": "2026-09-11",
+      "end": "",
+      "kind": "festival",
+      "title": "Kushe Aunsi, Father's Day",
+      "title_ne": "कुशे औँसी, बाबुको मुख हेर्ने दिन",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-09-14",
+      "end": "",
+      "kind": "some",
+      "title": "Haritalika Teej",
+      "title_ne": "हरितालिका तीज",
+      "note": "Women",
+      "note_ne": "महिला"
+    },
+    {
+      "date": "2026-09-14",
+      "end": "",
+      "kind": "day",
+      "title": "National Children's Day",
+      "title_ne": "राष्ट्रिय बाल दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-09-19",
+      "end": "",
+      "kind": "holiday",
+      "title": "Constitution Day",
+      "title_ne": "संविधान दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-09-25",
+      "end": "",
+      "kind": "some",
+      "title": "Indra Jatra",
+      "title_ne": "इन्द्रजात्रा",
+      "note": "Kathmandu Valley",
+      "note_ne": "काठमाडौँ उपत्यका"
+    },
+    {
+      "date": "2026-10-04",
+      "end": "",
+      "kind": "some",
+      "title": "Jitiya Parva",
+      "title_ne": "जितिया पर्व",
+      "note": "Women who observe it",
+      "note_ne": "पर्व मनाउने महिला"
+    },
+    {
+      "date": "2026-10-11",
+      "end": "",
+      "kind": "holiday",
+      "title": "Ghatasthapana",
+      "title_ne": "घटस्थापना",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-17",
+      "end": "2026-10-23",
+      "kind": "holiday",
+      "title": "Dashain holiday",
+      "title_ne": "दशैँ बिदा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-17",
+      "end": "",
+      "kind": "festival",
+      "title": "Fulpati",
+      "title_ne": "फूलपाती",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-18",
+      "end": "",
+      "kind": "festival",
+      "title": "Maha Ashtami",
+      "title_ne": "महाअष्टमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-20",
+      "end": "",
+      "kind": "festival",
+      "title": "Maha Navami",
+      "title_ne": "महानवमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-21",
+      "end": "",
+      "kind": "festival",
+      "title": "Vijaya Dashami",
+      "title_ne": "विजया दशमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-25",
+      "end": "",
+      "kind": "festival",
+      "title": "Kojagrat Purnima",
+      "title_ne": "कोजाग्रत पूर्णिमा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-07",
+      "end": "",
+      "kind": "festival",
+      "title": "Kag Tihar",
+      "title_ne": "काग तिहार",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-08",
+      "end": "2026-11-12",
+      "kind": "holiday",
+      "title": "Tihar holiday",
+      "title_ne": "तिहार बिदा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-08",
+      "end": "",
+      "kind": "festival",
+      "title": "Kukur Tihar",
+      "title_ne": "कुकुर तिहार",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-09",
+      "end": "",
+      "kind": "festival",
+      "title": "Laxmi Puja",
+      "title_ne": "लक्ष्मी पूजा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-10",
+      "end": "",
+      "kind": "festival",
+      "title": "Govardhan Puja, Mha Puja, Nepal Sambat 1147",
+      "title_ne": "गोवर्धन पूजा, म्हपूजा, नेपाल संवत् ११४७",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-11",
+      "end": "",
+      "kind": "festival",
+      "title": "Bhai Tika",
+      "title_ne": "भाइटीका",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-11",
+      "end": "",
+      "kind": "some",
+      "title": "Falgunanda Jayanti",
+      "title_ne": "फाल्गुनन्द जयन्ती",
+      "note": "Kirat community",
+      "note_ne": "किराँत समुदाय"
+    },
+    {
+      "date": "2026-11-15",
+      "end": "",
+      "kind": "holiday",
+      "title": "Chhath Parva",
+      "title_ne": "छठ पर्व",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-11-24",
+      "end": "",
+      "kind": "festival",
+      "title": "Guru Nanak Jayanti",
+      "title_ne": "गुरु नानक जयन्ती",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-03",
+      "end": "",
+      "kind": "some",
+      "title": "International Day of Persons with Disabilities",
+      "title_ne": "अन्तर्राष्ट्रिय अपाङ्गता दिवस",
+      "note": "People with disabilities",
+      "note_ne": "अपाङ्गता भएका व्यक्ति"
+    },
+    {
+      "date": "2026-12-07",
+      "end": "",
+      "kind": "festival",
+      "title": "Bala Chaturdashi",
+      "title_ne": "बालाचतुर्दशी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-14",
+      "end": "",
+      "kind": "festival",
+      "title": "Vivah Panchami",
+      "title_ne": "विवाह पञ्चमी",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-24",
+      "end": "",
+      "kind": "holiday",
+      "title": "Udhauli, Yomari Punhi, Dhanya Purnima",
+      "title_ne": "उधौली पर्व, योमरी पुन्हि, धान्य पूर्णिमा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-25",
+      "end": "",
+      "kind": "holiday",
+      "title": "Christmas Day",
+      "title_ne": "क्रिसमस डे",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-30",
+      "end": "",
+      "kind": "holiday",
+      "title": "Tamu Lhosar",
+      "title_ne": "तमू ल्होछार",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-01-01",
+      "end": "",
+      "kind": "day",
+      "title": "English New Year 2027",
+      "title_ne": "अंग्रेजी नयाँ वर्ष २०२७",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-01-11",
+      "end": "",
+      "kind": "holiday",
+      "title": "Prithvi Jayanti, National Unity Day",
+      "title_ne": "पृथ्वी जयन्ती, राष्ट्रिय एकता दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-01-15",
+      "end": "",
+      "kind": "holiday",
+      "title": "Maghe Sankranti, Maghi",
+      "title_ne": "माघे सङ्क्रान्ति, माघी पर्व",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-01-22",
+      "end": "",
+      "kind": "festival",
+      "title": "Swasthani Brata Katha begins",
+      "title_ne": "स्वस्थानी व्रत कथा प्रारम्भ",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-01-30",
+      "end": "",
+      "kind": "holiday",
+      "title": "Martyrs' Day",
+      "title_ne": "सहिद दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-02-07",
+      "end": "",
+      "kind": "holiday",
+      "title": "Sonam Lhosar",
+      "title_ne": "सोनम ल्होछार",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-02-11",
+      "end": "",
+      "kind": "some",
+      "title": "Basanta Panchami, Saraswati Puja",
+      "title_ne": "वसन्त पञ्चमी, सरस्वती पूजा",
+      "note": "Schools, campuses and universities",
+      "note_ne": "शैक्षिक संस्था"
+    },
+    {
+      "date": "2027-02-14",
+      "end": "",
+      "kind": "day",
+      "title": "Valentine's Day",
+      "title_ne": "प्रणय दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-02-19",
+      "end": "",
+      "kind": "holiday",
+      "title": "National Democracy Day",
+      "title_ne": "राष्ट्रिय प्रजातन्त्र दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-02-20",
+      "end": "",
+      "kind": "festival",
+      "title": "Swasthani Brata Katha ends",
+      "title_ne": "स्वस्थानी व्रत कथा समाप्ति",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-03-06",
+      "end": "",
+      "kind": "holiday",
+      "title": "Maha Shivaratri",
+      "title_ne": "महाशिवरात्रि",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-03-08",
+      "end": "",
+      "kind": "holiday",
+      "title": "International Women's Day",
+      "title_ne": "अन्तर्राष्ट्रिय महिला दिवस",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-03-09",
+      "end": "",
+      "kind": "holiday",
+      "title": "Gyalpo Lhosar",
+      "title_ne": "ग्याल्पो ल्होसार",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-03-21",
+      "end": "",
+      "kind": "some",
+      "title": "Fagu Purnima, Holi",
+      "title_ne": "फागुपूर्णिमा, होली",
+      "note": "Hill and mountain districts",
+      "note_ne": "हिमाली र पहाडी जिल्ला"
+    },
+    {
+      "date": "2027-03-22",
+      "end": "",
+      "kind": "some",
+      "title": "Fagu Purnima, Holi",
+      "title_ne": "फागुपूर्णिमा, होली",
+      "note": "Terai districts",
+      "note_ne": "तराईका जिल्ला"
+    },
+    {
+      "date": "2027-04-06",
+      "end": "",
+      "kind": "some",
+      "title": "Ghode Jatra",
+      "title_ne": "घोडेजात्रा",
+      "note": "Kathmandu Valley",
+      "note_ne": "काठमाडौँ उपत्यका"
+    }
+  ]
+}
