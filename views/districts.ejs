@@ -2,5 +2,17 @@
 <div class="wrap page">
   <h1><%= t('Our three districts') %></h1>
   <%- include('partials/district-cards') %>
+  <% if (highlights.length) { %>
+    <section class="known after">
+      <h2><%= t('Did you know?') %></h2>
+      <div class="known-list"><% highlights.forEach(({ d, fact }) => { %>
+        <article>
+          <h3><%= tr(fact, 'title') %></h3>
+          <p><%= tr(fact, 'text') %></p>
+          <p><a href="<%= u('/districts/' + d.slug) %>"><%= t('More about') %> <%= tr(d, 'name') %></a></p>
+        </article>
+      <% }) %></div>
+    </section>
+  <% } %>
 </div>
 <%- include('partials/foot') %>

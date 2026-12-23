@@ -10,6 +10,18 @@
     </dl>
   </div>
   <% if (d.photo) { %><img class="wide" src="/uploads/<%= d.photo %>" alt="<%= tr(d, 'name') %>"><% } %>
+  <% [['people', 'People who made us proud'], ['place', 'Did you know?']].forEach(([k, title]) => { const list = facts.filter(x => (x.kind === 'people') === (k === 'people')); if (!list.length) return; %>
+    <section class="known k-<%= k %>">
+      <h2><%= t(title) %></h2>
+      <div class="known-list"><% list.forEach(x => { %>
+        <article>
+          <h3><%= tr(x, 'title') %></h3>
+          <p><%= tr(x, 'text') %></p>
+          <% if (x.link) { %><p class="meta"><a href="<%= x.link %>" rel="noopener nofollow"><%= t('Source') %></a></p><% } %>
+        </article>
+      <% }) %></div>
+    </section>
+  <% }) %>
   <% if (places.length) { %>
     <h2><%= t('Places to visit') %></h2>
     <%- include('partials/places', { places }) %>

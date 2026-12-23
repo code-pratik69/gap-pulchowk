@@ -1,5 +1,5 @@
 const express = require('express');
-const { all, get, run } = require('./db');
+const { all, get, run, safeUrl } = require('./db');
 const i18n = require('./i18n');
 const calendar = require('./calendar');
 const fs = require('node:fs');
@@ -14,6 +14,9 @@ const sent = new Map(); // ip -> timestamps, for the contact form
 const EVENT_ORDER = "ORDER BY event_date = '', event_date DESC, id DESC";
 const members = id => all(`SELECT m.*, d.name AS district_name, d.name_ne AS district_name_ne FROM members m
   LEFT JOIN districts d ON d.slug = m.district WHERE committee_id = ? ORDER BY sort_order, m.id`, id);
+
+// Interesting facts of a district, kept as a list in content/districts.json
+const facts = d => { try { return JSON.parse(d.facts || '[]').filter(x => x?.title).map(x => ({ ...x, link: safeUrl(x.link) })); } catch { return []; } };
 
 // The same pages are served in English at / and in Nepali at /ne.
 module.exports = lang => {
@@ -99,12 +102,12 @@ module.exports = lang => {
     res.render('alumni', { title: 'Alumni', rows, q, district, total: get('SELECT COUNT(*) n FROM alumni').n });
   });
 
-  router.get('/districts', (req, res) => res.render('districts', { title: 'Districts' }));
+  router.get('/districts', (req, res) => res.render('districts', { title: 'Districts', highlights: res.locals.districts.map(d => ({ d, fact: facts(d)[0] })).filter(x => x.fact) }));
   router.get('/districts/:slug', (req, res, next) => {
     const d = get('SELECT * FROM districts WHERE slug = ?', req.params.slug);
     if (!d) return next();
     res.render('district', {
-      title: res.locals.tr(d, 'name'), desc: res.locals.tr(d, 'description'), image: d.photo, d,
+      title: res.locals.tr(d, 'name'), desc: res.locals.tr(d, 'description'), image: d.photo, d, facts: facts(d),
       places: all('SELECT * FROM places WHERE district = ? ORDER BY sort_order, id', d.slug),
       photos: all('SELECT * FROM gallery WHERE district = ? ORDER BY id DESC', d.slug),
     });

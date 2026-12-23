@@ -193,10 +193,17 @@ h3{font-size:1.2rem}
 .district-hero{padding:clamp(18px,4vw,48px);border-radius:16px;margin-bottom:32px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0}
 .facts dd{margin:0;font-weight:600;font-size:1.2rem}
-.wide{width:100%;max-height:520px;object-fit:cover;border-radius:16px;margin-bottom:32px}
+.wide{width:100%;max-height:640px;object-fit:contain;border-radius:16px;margin-bottom:32px}
 .invite{padding:clamp(18px,4vw,48px);border-radius:16px;background:var(--lime)}
 .invite.after{margin-top:clamp(36px,6vw,64px)}
 .invite p{max-width:52ch}
+
+.known{margin:0 0 clamp(32px,5vw,56px)}
+.known.after{margin-top:clamp(32px,5vw,56px)}
+.known-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,32px) clamp(24px,4vw,48px)}
+.known article{border-top:2px solid var(--pine);padding-top:12px;min-width:0;overflow-wrap:anywhere}
+.known h3{font-size:1.35rem;line-height:1.35;margin:0 0 6px}
+.known p{margin:0 0 6px}
 
 /* Forms */
 input,select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:#fff;padding:9px 12px;border:1px solid #8b9a92;border-radius:8px}

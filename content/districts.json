@@ -11,7 +11,57 @@
     "population_ne": "२,४६,४९४",
     "description": "A hill district of Lumbini Province, known for bringing coffee farming to Nepal.",
     "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। नेपालमा कफी खेती भित्र्याउने जिल्लाका रूपमा गुल्मी चिनिन्छ।",
-    "photo": "/photos/118768594-119267606562634-1017779205110008561-n.jpg"
+    "photo": "/photos/118768594-119267606562634-1017779205110008561-n.jpg",
+    "facts": [
+      {
+        "kind": "people",
+        "title": "Number one in Lok Sewa",
+        "title_ne": "लोक सेवामा देशकै अगाडि",
+        "text": "In 2082/83, 97 people from Gulmi were recommended for permanent civil service jobs, more than from any other district. Gulmi was also first in 2079/80 and 2080/81.",
+        "text_ne": "२०८२/८३ मा गुल्मीका ९७ जना निजामती सेवाको स्थायी नियुक्तिमा सिफारिस भए, जुन ७७ जिल्लामै सबैभन्दा धेरै हो। २०७९/८० र २०८०/८१ मा पनि गुल्मी नै पहिलो थियो।",
+        "link": "https://annapurnapost.com/story/507318/"
+      },
+      {
+        "kind": "people",
+        "title": "A Victoria Cross at 19",
+        "title_ne": "१९ वर्षमै भिक्टोरिया क्रस",
+        "text": "Karanbahadur Rana, born in Mangalthan, Gulmi, was 19 when he won the Victoria Cross in the First World War. It is Britain’s highest award for bravery.",
+        "text_ne": "गुल्मीको मंगलथानमा जन्मेका करणबहादुर रानाले पहिलो विश्वयुद्धमा १९ वर्षकै उमेरमा भिक्टोरिया क्रस पाए। यो बहादुरीका लागि दिइने बेलायतको सर्वोच्च पदक हो।",
+        "link": "https://www.gov.uk/government/case-studies/ww1-nepalese-vc-recipient-karanbahadur-rana"
+      },
+      {
+        "kind": "people",
+        "title": "From a Gulmi village to the United Nations",
+        "title_ne": "गुल्मीको गाउँदेखि संयुक्त राष्ट्रसंघसम्म",
+        "text": "Kul Chandra Gautam became Deputy Executive Director of UNICEF and an Assistant Secretary-General of the UN. His autobiography is called Global Citizen from Gulmi.",
+        "text_ne": "कुलचन्द्र गौतम युनिसेफका उपकार्यकारी निर्देशक र संयुक्त राष्ट्रसंघका सहायक महासचिव बने। उनको आत्मकथाको नाम नै Global Citizen from Gulmi हो।",
+        "link": "https://www.ecs.com.np/features/global-citizen-from-gulmi"
+      },
+      {
+        "kind": "people",
+        "title": "A Chief Secretary from Baletaksar",
+        "title_ne": "बलेटक्सारका मुख्य सचिव",
+        "text": "Leela Mani Paudyal, born in Baletaksar, was Chief Secretary of Nepal from 2012 to 2015 and later ambassador to China.",
+        "text_ne": "बलेटक्सारमा जन्मेका लीलामणि पौड्याल सन् २०१२ देखि २०१५ सम्म नेपाल सरकारका मुख्य सचिव र त्यसपछि चीनका लागि राजदूत भए।",
+        "link": "https://en.wikipedia.org/wiki/Leela_Mani_Paudyal"
+      },
+      {
+        "kind": "place",
+        "title": "Where Nepali coffee began",
+        "title_ne": "नेपाली कफीको जन्मस्थल",
+        "text": "In 1938 a hermit named Hira Giri brought seeds from Burma and planted them at Aapchaur, Gulmi. It was the first coffee grown in Nepal.",
+        "text_ne": "सन् १९३८ मा हीरा गिरी नामका साधुले बर्माबाट बीउ ल्याएर गुल्मीको आँपचौरमा रोपे। नेपालमा कफी खेती त्यहीँबाट सुरु भयो।",
+        "link": "https://old.teacoffee.gov.np/coffeeinfo/coffeehistory"
+      },
+      {
+        "kind": "place",
+        "title": "Two of the best four local governments",
+        "title_ne": "देशका उत्कृष्ट चारमध्ये दुई पालिका",
+        "text": "In the national performance results published in Magh 2082, Malika came third and Dhurkot fourth among all 753 local governments in Nepal.",
+        "text_ne": "२०८२ माघमा सार्वजनिक कार्यसम्पादन मूल्यांकनमा देशका ७५३ स्थानीय तहमध्ये मालिका तेस्रो र धुर्कोट चौथो भए।",
+        "link": "https://ekantipur.com/lumbini-pradesh/2026/02/12/gulmis-malika-and-dhurkot-rural-municipalities-among-the-top-four-in-the-country-in-terms-of-work-performance-40-31.html"
+      }
+    ]
   },
   {
     "slug": "arghakhanchi",
@@ -25,7 +75,49 @@
     "population_ne": "१,७७,०८६",
     "description": "A hill district of Lumbini Province. Pilgrims from the neighbouring districts visit the Supa Deurali temple.",
     "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। छिमेकी जिल्लाबाट समेत भक्तजन सुपा देउराली मन्दिर आउँछन्।",
-    "photo": "/photos/905x525-map-of-arghakhanchi.jpg"
+    "photo": "/photos/905x525-map-of-arghakhanchi.jpg",
+    "facts": [
+      {
+        "kind": "place",
+        "title": "Panini, first of 753 local governments",
+        "title_ne": "पाणिनि, ७५३ पालिकामा पहिलो",
+        "text": "Panini Rural Municipality scored 83.84, the highest in Nepal, in the performance results published in Magh 2082.",
+        "text_ne": "२०८२ माघमा सार्वजनिक कार्यसम्पादन मूल्यांकनमा पाणिनि गाउँपालिकाले ८३.८४ अंक ल्याएर देशभरका पालिकामा पहिलो स्थान पायो।",
+        "link": "https://ekantipur.com/news/2026/02/12/panini-rural-municipality-excels-in-work-performance-01-40.html"
+      },
+      {
+        "kind": "people",
+        "title": "A Madan Puraskar at a young age",
+        "title_ne": "युवा उमेरमै मदन पुरस्कार",
+        "text": "Modnath Prasrit, born in Khidim, won the 2023 BS Madan Puraskar for his long poem Manav, when he was in his twenties. He later became Education Minister.",
+        "text_ne": "खिदिममा जन्मेका मोदनाथ प्रश्रितले बीस वर्षपछिकै उमेरमा “मानव” काव्यका लागि २०२३ सालको मदन पुरस्कार पाए। पछि उनी शिक्षामन्त्री पनि भए।",
+        "link": "https://en.wikipedia.org/wiki/Modanath_Prasrit"
+      },
+      {
+        "kind": "place",
+        "title": "The hill of the grammarian",
+        "title_ne": "व्याकरणका ऋषिको डाँडो",
+        "text": "Local tradition says the sage Panini meditated at Panena hill and wrote his Sanskrit grammar there. Panini Rural Municipality takes its name from him.",
+        "text_ne": "ऋषि पाणिनिले पणेनाको लेकमा तपस्या गरेर संस्कृत व्याकरण रचेको स्थानीय विश्वास छ। पाणिनि गाउँपालिकाको नाम पनि उनैबाट रहेको हो।",
+        "link": "https://presslumbini.com/2024/04/9901"
+      },
+      {
+        "kind": "place",
+        "title": "A bird found only in Nepal",
+        "title_ne": "नेपालमा मात्र पाइने चरा",
+        "text": "The spiny babbler, which lives in no other country, was recorded in Arghakhanchi for the first time in 2026, at Thada Daha in Shitaganga.",
+        "text_ne": "अरू कुनै देशमा नपाइने काँडे भ्याकुर सन् २०२६ मा पहिलोपटक अर्घाखाँचीमा, शितगङ्गाको ठाडादहमा अभिलेख भयो।",
+        "link": "https://dcnepal.com/2026/11/815746/"
+      },
+      {
+        "kind": "place",
+        "title": "Oranges that pay",
+        "title_ne": "कमाइ दिने सुन्तला",
+        "text": "The village of Simle in Panini-1 alone earns more than Rs 30 million a year from oranges.",
+        "text_ne": "पाणिनि-१ को सिम्ले गाउँले मात्रै वर्षमा ३ करोड रुपैयाँभन्दा बढीको सुन्तला बेच्छ।",
+        "link": "https://asianews.network/how-oranges-are-transforming-lives-in-nepals-arghakhanchi/"
+      }
+    ]
   },
   {
     "slug": "palpa",
@@ -39,6 +131,56 @@
     "population_ne": "२,४५,०२७",
     "description": "A hill district of Lumbini Province. Its headquarters, Tansen, is an old hill town and bazaar.",
     "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। सदरमुकाम तानसेन पुरानो पहाडी सहर र बजार हो।",
-    "photo": "/photos/palpa-district-province-no-5-nepal-2048x1448.jpg"
+    "photo": "/photos/palpa-district-province-no-5-nepal-2048x1448.jpg",
+    "facts": [
+      {
+        "kind": "people",
+        "title": "The first Nepali to win the Victoria Cross",
+        "title_ne": "भिक्टोरिया क्रस पाउने पहिलो नेपाली",
+        "text": "Kulbir Thapa of Palpa, wounded himself, rescued other wounded soldiers from the German lines in France in 1915.",
+        "text_ne": "पाल्पाका कुलवीर थापाले सन् १९१५ मा फ्रान्समा आफैँ घाइते भएर पनि जर्मन मोर्चानजिकबाट अरू घाइते सिपाहीलाई बचाए।",
+        "link": "https://www.gov.uk/government/case-studies/ww1-nepalese-vc-recipient-kulbir-thapa"
+      },
+      {
+        "kind": "people",
+        "title": "The birthplace of Rajesh Hamal",
+        "title_ne": "राजेश हमालको जन्मथलो",
+        "text": "The “Mahanayak” of Nepali cinema was born at Archale in Tansen in 1964. He came back to see it for the first time 60 years later.",
+        "text_ne": "नेपाली चलचित्रका “महानायक” २०२१ सालमा तानसेनको अर्चलेमा जन्मेका हुन्। उनी ६० वर्षपछि पहिलोपटक जन्मथलो फर्के।",
+        "link": "https://ekantipur.com/en/entertainment/2024/07/15/hamal-came-back-to-his-village-58-04.html"
+      },
+      {
+        "kind": "place",
+        "title": "The most literate district in Lumbini",
+        "title_ne": "लुम्बिनीकै सबैभन्दा साक्षर जिल्ला",
+        "text": "In the 2021 census 83.7% of people in Palpa could read and write, the highest in the province. The national figure was 76.2%.",
+        "text_ne": "२०७८ को जनगणनामा पाल्पाको साक्षरता ८३.७% थियो, जुन प्रदेशमै सबैभन्दा बढी हो। देशको औसत ७६.२% थियो।",
+        "link": "https://en.wikipedia.org/wiki/Lumbini_Province"
+      },
+      {
+        "kind": "place",
+        "title": "A kingdom that reached the Koshi",
+        "title_ne": "कोशीसम्म फैलिएको राज्य",
+        "text": "Under Mukunda Sen in the 16th century, Palpa stretched as far as the Koshi river and its army came close to taking Kathmandu.",
+        "text_ne": "सोह्रौँ शताब्दीमा मुकुन्द सेनको पालामा पाल्पा राज्य कोशी नदीसम्म फैलिएको थियो, र उनको सेना काठमाडौँ जित्ने अवस्थासम्म पुगेको थियो।",
+        "link": "https://communityhomestay.com/blog/reasons-palpa-tansen-is-famous-nepal"
+      },
+      {
+        "kind": "place",
+        "title": "A hospital for nine more districts",
+        "title_ne": "अरू नौ जिल्लाको पनि अस्पताल",
+        "text": "About 70% of the patients at Tansen’s mission hospital come from outside Palpa, from nine districts around it and from north India.",
+        "text_ne": "तानसेनको मिसन अस्पतालका करिब ७०% बिरामी पाल्पाबाहिरका हुन्छन्। उनीहरू वरपरका नौ जिल्ला र उत्तर भारतबाट समेत आउँछन्।",
+        "link": "https://www.samaritanspurse.org/medical/mission-hospitals-tansen-mission-hospital-tansen-nepal"
+      },
+      {
+        "kind": "place",
+        "title": "The home of the Dhaka topi",
+        "title_ne": "ढाका टोपीको घर",
+        "text": "Tansen’s weavers made Palpali Dhaka the best known cloth for the Nepali topi. The town is also known for the karuwa, a brass jug with a spout.",
+        "text_ne": "तानसेनका बुनकरले पाल्पाली ढाकालाई नेपाली टोपीको सबैभन्दा चर्चित कपडा बनाए। टुटी भएको पित्तलको भाँडो करुवा पनि यहीँको चिनारी हो।",
+        "link": "https://www.nepalhikingteam.com/tansen-palpa"
+      }
+    ]
   }
 ]

@@ -65,6 +65,7 @@ for (const c of ['article', 'photo_caption', 'photo_credit', 'photo_link']) {
   if (!db.prepare('PRAGMA table_info(places)').all().some(x => x.name === c)) db.exec(`ALTER TABLE places ADD COLUMN ${c} TEXT DEFAULT ''`);
 }
 
+if (!db.prepare('PRAGMA table_info(districts)').all().some(c => c.name === 'facts')) db.exec("ALTER TABLE districts ADD COLUMN facts TEXT DEFAULT ''");
 for (const t of ['posts', 'places']) {
   if (!db.prepare(`PRAGMA table_info(${t})`).all().some(c => c.name === 'slug')) db.exec(`ALTER TABLE ${t} ADD COLUMN slug TEXT DEFAULT ''`);
 }

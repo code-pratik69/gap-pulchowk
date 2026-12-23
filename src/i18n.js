@@ -6,6 +6,7 @@ const ne = {
   'Districts': 'जिल्ला', 'Gallery': 'ग्यालेरी', 'Contact': 'सम्पर्क', 'Skip to content': 'सामग्रीमा जानुहोस्',
   'See our events': 'इभेन्ट हेर्नुहोस्', 'Meet the committee': 'कमिटी भेट्नुहोस्', 'All committees': 'सबै कमिटी',
   'All events': 'सबै इभेन्ट', 'All photos': 'सबै फोटो', 'Recent events': 'पछिल्ला इभेन्ट',
+  'Did you know?': 'थाहा छ?', 'People who made us proud': 'जिल्लाको नाम राख्ने मान्छे', 'Source': 'स्रोत', 'More about': 'थप पढ्नुहोस्:',
   'Our three districts': 'हाम्रा तीन जिल्ला', 'GAP logo': 'GAP लोगो', 'Current': 'हालको', 'View poster': 'पोस्टर हेर्नुहोस्',
   'Committee details will be added soon.': 'कमिटीको विवरण चाँडै थपिनेछ।',
   'Search': 'खोज्नुहोस्', 'Name, batch, faculty or workplace': 'नाम, ब्याच, संकाय वा संस्था', 'All districts': 'सबै जिल्ला', 'District': 'जिल्ला',
