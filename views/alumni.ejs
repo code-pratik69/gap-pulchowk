@@ -8,14 +8,14 @@
       <a class="button" href="<%= u('/contact') %>"><%= t('Send your details') %></a>
     </div>
   <% } else { %>
-    <form class="filter" method="get">
+    <% if (!isStatic) { %><form class="filter" method="get">
       <input type="search" name="q" value="<%= q %>" placeholder="<%= t('Name, batch, faculty or workplace') %>" aria-label="<%= t('Search') %>">
       <select name="district" aria-label="<%= t('District') %>">
         <option value=""><%= t('All districts') %></option>
         <% districts.forEach(d => { %><option value="<%= d.slug %>" <%= district === d.slug ? 'selected' : '' %>><%= tr(d, 'name') %></option><% }) %>
       </select>
       <button class="button"><%= t('Search') %></button>
-    </form>
+    </form><% } %>
     <% if (!rows.length) { %><p class="empty"><%= t('No one matches this search. Try a shorter name.') %></p><% } %>
     <div class="people"><% rows.forEach(p => { %><%- include('partials/person', { p }) %><% }) %></div>
   <% } %>

@@ -1,0 +1,116 @@
+{
+  "number": 14,
+  "term": "June 2025 to June 2026",
+  "term_ne": "जुन २०२५ देखि जुन २०२६",
+  "photo": "/photos/committees/14.jpg",
+  "members": [
+    {
+      "name": "Ashim Sunar",
+      "name_ne": "",
+      "position": "President",
+      "photo": "/photos/members/c14-0.jpg"
+    },
+    {
+      "name": "Saurav Gyawali",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c14-1.jpg"
+    },
+    {
+      "name": "Mohit Khanal",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c14-2.jpg"
+    },
+    {
+      "name": "Samita Gyawali",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c14-3.jpg"
+    },
+    {
+      "name": "Pujan Ghimire",
+      "name_ne": "",
+      "position": "Secretary",
+      "photo": "/photos/members/c14-4.jpg"
+    },
+    {
+      "name": "Sujal Gyawali",
+      "name_ne": "",
+      "position": "Vice-Secretary",
+      "photo": "/photos/members/c14-5.jpg"
+    },
+    {
+      "name": "Aayush Panta",
+      "name_ne": "",
+      "position": "Vice-Secretary",
+      "photo": "/photos/members/c14-6.jpg"
+    },
+    {
+      "name": "Kaushal Ghimire",
+      "name_ne": "",
+      "position": "Vice-Secretary",
+      "photo": "/photos/members/c14-7.jpg"
+    },
+    {
+      "name": "Roshan Kharel",
+      "name_ne": "",
+      "position": "Treasurer",
+      "photo": "/photos/members/c14-8.jpg"
+    },
+    {
+      "name": "Manoj B.K.",
+      "name_ne": "",
+      "position": "Event Manager",
+      "photo": "/photos/members/c14-9.jpg"
+    },
+    {
+      "name": "Shishir Gyawali",
+      "name_ne": "",
+      "position": "Event Manager",
+      "photo": "/photos/members/c14-10.jpg"
+    },
+    {
+      "name": "Sagar Khanal",
+      "name_ne": "",
+      "position": "Event Manager",
+      "photo": "/photos/members/c14-11.jpg"
+    },
+    {
+      "name": "Arundip Adhikari",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c14-12.jpg"
+    },
+    {
+      "name": "Karoon Ghimire",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c14-13.jpg"
+    },
+    {
+      "name": "Pratik Singh Thapa",
+      "name_ne": "",
+      "position": "Creative Lead",
+      "photo": "/photos/members/c14-14.jpg"
+    },
+    {
+      "name": "Prabesh Pandey",
+      "name_ne": "",
+      "position": "Librarian",
+      "photo": "/photos/members/c14-15.jpg"
+    },
+    {
+      "name": "Anjila Bashyal",
+      "name_ne": "",
+      "position": "Librarian",
+      "photo": "/photos/members/c14-16.jpg"
+    },
+    {
+      "name": "Gagan",
+      "name_ne": "",
+      "position": "Content Creator",
+      "photo": "/photos/members/c14-17.jpg"
+    }
+  ]
+}

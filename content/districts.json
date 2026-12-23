@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "gulmi",
+    "name": "Gulmi",
+    "name_ne": "गुल्मी",
+    "headquarters": "Tamghas",
+    "headquarters_ne": "तम्घास",
+    "area": "1,149 sq km",
+    "area_ne": "१,१४९ वर्ग कि.मि.",
+    "population": "246,494",
+    "population_ne": "२,४६,४९४",
+    "description": "A hill district of Lumbini Province, known for bringing coffee farming to Nepal.",
+    "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। नेपालमा कफी खेती भित्र्याउने जिल्लाका रूपमा गुल्मी चिनिन्छ।",
+    "photo": ""
+  },
+  {
+    "slug": "arghakhanchi",
+    "name": "Arghakhanchi",
+    "name_ne": "अर्घाखाँची",
+    "headquarters": "Sandhikharka",
+    "headquarters_ne": "सन्धिखर्क",
+    "area": "1,193 sq km",
+    "area_ne": "१,१९३ वर्ग कि.मि.",
+    "population": "177,086",
+    "population_ne": "१,७७,०८६",
+    "description": "A hill district of Lumbini Province. Pilgrims from the neighbouring districts visit the Supa Deurali temple.",
+    "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। छिमेकी जिल्लाबाट समेत भक्तजन सुपा देउराली मन्दिर आउँछन्।",
+    "photo": ""
+  },
+  {
+    "slug": "palpa",
+    "name": "Palpa",
+    "name_ne": "पाल्पा",
+    "headquarters": "Tansen",
+    "headquarters_ne": "तानसेन",
+    "area": "1,373 sq km",
+    "area_ne": "१,३७३ वर्ग कि.मि.",
+    "population": "245,027",
+    "population_ne": "२,४५,०२७",
+    "description": "A hill district of Lumbini Province. Its headquarters, Tansen, is an old hill town and bazaar.",
+    "description_ne": "लुम्बिनी प्रदेशको पहाडी जिल्ला। सदरमुकाम तानसेन पुरानो पहाडी सहर र बजार हो।",
+    "photo": ""
+  }
+]

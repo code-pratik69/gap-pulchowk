@@ -3,7 +3,7 @@
     <article class="event">
       <% if (p.photo) { %><img src="/uploads/<%= p.photo %>" alt="" loading="lazy"><% } else { %><div class="no-photo" aria-hidden="true"><img src="/img/logo.png" alt=""></div><% } %>
       <% if (p.event_date) { %><time datetime="<%= p.event_date %>"><%= date(p.event_date) %></time><% } %>
-      <h3><a href="<%= u('/events/' + p.id) %>"><%= tr(p, 'title') %></a></h3>
+      <h3><a href="<%= u('/events/' + (p.slug || p.id)) %>"><%= tr(p, 'title') %></a></h3>
       <p><%= tr(p, 'body') %></p>
     </article>
   <% }) %>

@@ -10,6 +10,8 @@ const OUT = path.join(__dirname, '..', 'dist');
 process.env.DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'gap-export-'));
 process.env.SITE_URL = SITE;
 process.env.STATIC_SITE = '1';
+process.env.ADMIN_PASSWORD ||= require('node:crypto').randomBytes(16).toString('hex'); // not used here
+const sharp = require('sharp');
 const app = require('../server');
 const { UPLOAD_DIR } = require('../src/db');
 
@@ -43,7 +45,13 @@ const server = app.listen(0, async () => {
     const pub = path.join(__dirname, '..', 'public');
     fs.cpSync(pub, OUT, { recursive: true });
     save('style.css', css(fs.readFileSync(path.join(pub, 'style.css'), 'utf8')));
-    fs.cpSync(UPLOAD_DIR, path.join(OUT, 'uploads'), { recursive: true });
+    // Photos straight from a phone are huge and carry their GPS position: make them smaller and drop that data.
+    fs.mkdirSync(path.join(OUT, 'uploads'), { recursive: true });
+    for (const f of fs.readdirSync(UPLOAD_DIR)) {
+      const from = path.join(UPLOAD_DIR, f), to = path.join(OUT, 'uploads', f);
+      try { await sharp(from).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).toFile(to); }
+      catch (e) { console.error(`Unreadable photo ${f}: ${e.message}`); }
+    }
     for (const [name, pkg] of [['tiro', '@fontsource/tiro-devanagari-hindi'], ['anek', '@fontsource-variable/anek-devanagari']]) {
       const from = path.join(__dirname, '..', 'node_modules', pkg);
       const file = name === 'tiro' ? '400.css' : 'wght.css';

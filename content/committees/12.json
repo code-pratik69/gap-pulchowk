@@ -1,0 +1,92 @@
+{
+  "number": 12,
+  "term": "",
+  "term_ne": "",
+  "photo": "/photos/committees/12.jpg",
+  "members": [
+    {
+      "name": "Aayushma Bhattarai",
+      "name_ne": "",
+      "position": "President",
+      "photo": "/photos/members/c12-0.jpg"
+    },
+    {
+      "name": "Aakash Khatri",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c12-1.jpg"
+    },
+    {
+      "name": "Aayush Panthi",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c12-2.jpg"
+    },
+    {
+      "name": "Prajjwal Pandey",
+      "name_ne": "",
+      "position": "Secretary",
+      "photo": "/photos/members/c12-3.jpg"
+    },
+    {
+      "name": "Amit Acharya",
+      "name_ne": "",
+      "position": "Joint Secretary",
+      "photo": "/photos/members/c12-4.jpg"
+    },
+    {
+      "name": "Madhav Dhakal",
+      "name_ne": "",
+      "position": "Joint Secretary",
+      "photo": "/photos/members/c12-5.jpg"
+    },
+    {
+      "name": "Amrit Khanal",
+      "name_ne": "",
+      "position": "Treasurer",
+      "photo": "/photos/members/c12-6.jpg"
+    },
+    {
+      "name": "Batsal Bhusal",
+      "name_ne": "",
+      "position": "Event Manager",
+      "photo": "/photos/members/c12-7.jpg"
+    },
+    {
+      "name": "Aakriti Giri",
+      "name_ne": "",
+      "position": "Librarian",
+      "photo": "/photos/members/c12-8.jpg"
+    },
+    {
+      "name": "Rajesh Bhusal",
+      "name_ne": "",
+      "position": "Librarian",
+      "photo": "/photos/members/c12-9.jpg"
+    },
+    {
+      "name": "Aashish Karki",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c12-10.jpg"
+    },
+    {
+      "name": "Madhav Neupane",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c12-11.jpg"
+    },
+    {
+      "name": "Sagar Giri",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c12-12.jpg"
+    },
+    {
+      "name": "Safal Bhattarai",
+      "name_ne": "",
+      "position": "PR Manager",
+      "photo": "/photos/members/c12-13.jpg"
+    }
+  ]
+}

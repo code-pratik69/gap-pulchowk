@@ -69,7 +69,8 @@ test('every interface text has a Nepali translation', () => {
   for (const r of [...Object.values(resources), districts, { label: 'Site settings', fields: settings }]) {
     used.add(r.label); r.fields.forEach(x => used.add(x.label));
   }
-  for (const c of require('../seed/committees.json')) c.members.forEach(m => used.add(m[1]));
+  const committees = path.join(__dirname, '../content/committees');
+  for (const f of fs.readdirSync(committees)) JSON.parse(fs.readFileSync(path.join(committees, f), 'utf8')).members.forEach(m => m.position_ne || used.add(m.position));
   assert.deepStrictEqual([...used].filter(x => !ne[x]), []);
 });
 
@@ -219,4 +220,26 @@ test('Facebook posts are imported once, summarised, and greetings stay hidden', 
   assert.strictEqual((await go()).added, 1, 'a failed post is retried');
   assert.ok(auth.every(a => a === 'Bearer test-token'));
   delete process.env.FB_PAGE_TOKEN;
+});
+
+test('GitHub import writes new posts as content files, once', async () => {
+  const { execFileSync } = require('node:child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gap-content-'));
+  fs.writeFileSync(path.join(dir, 'facebook.json'), JSON.stringify({ since: '2026-01-01T00:00:00Z', seen: ['1_1'], checked: new Date().toISOString() }));
+  const code = `const png = require('sharp')({ create: { width: 40, height: 40, channels: 3, background: '#f0a04b' } }).png().toBuffer();
+    globalThis.fetch = async (url, o) => {
+      if (url.includes('fbcdn.net')) return new Response(await png);
+      if (url.includes('generativelanguage')) { if (o.headers['x-goog-api-key'] !== 'k') throw new Error('key'); return Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ is_event: true, title: 'Robotics Day!', title_ne: 'रोबोटिक्स', body: 'Gist.', body_ne: 'सार।', event_date: '' }) }] } }] }); }
+      return Response.json(url.includes('/me/feed') ? { data: ['1_1', '1_2'].map(id => ({ id, from: { id: '1' }, created_time: '2026-12-20T20:00:00+0000', message: 'x', full_picture: 'https://a.fbcdn.net/a.png' })) } : { id: '1' });
+    };
+    require('./scripts/facebook-import')();`;
+  const go = () => execFileSync(process.execPath, ['--no-warnings', '-e', code], { cwd: path.join(__dirname, '..'), encoding: 'utf8',
+    env: { ...process.env, FB_PAGE_TOKEN: 't', GEMINI_API_KEY: 'k', CONTENT_DIR: dir } });
+  assert.match(go(), /1 new posts/);
+  const [file] = fs.readdirSync(path.join(dir, 'events'));
+  assert.strictEqual(file, '2026-12-21-robotics-day.json');
+  const e = JSON.parse(fs.readFileSync(path.join(dir, 'events', file), 'utf8'));
+  assert.ok(e.hidden === false && e.title_ne === 'रोबोटिक्स' && fs.existsSync(path.join(dir, e.photo)));
+  assert.match(go(), /0 new posts/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

@@ -1,0 +1,41 @@
+name: Facebook posts
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: facebook
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+    steps:
+      - if: env.FB_PAGE_TOKEN == ''
+        run: echo "Add the FB_PAGE_TOKEN secret to turn this on (see README)."
+      - if: env.FB_PAGE_TOKEN != ''
+        uses: actions/checkout@v4
+      - if: env.FB_PAGE_TOKEN != ''
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - if: env.FB_PAGE_TOKEN != ''
+        run: npm ci
+      - if: env.FB_PAGE_TOKEN != ''
+        id: import
+        run: node scripts/facebook-import.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Runs after a partly failed import too, so that finished posts are kept
+      - if: always() && env.FB_PAGE_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content
+          git diff --cached --quiet && exit 0
+          git -c user.name="GAP website" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Add new Facebook posts"
+          git pull --rebase
+          git push
+          gh workflow run pages.yml

@@ -1,0 +1,180 @@
+# The free admin panel: sign in with GitHub at https://app.pagescms.org
+# Every save goes to this repository, and the website is rebuilt in a minute or two.
+media:
+  input: content/photos
+  output: /photos
+  rename: safe
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 8MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: events
+    label: "Events (इभेन्ट)"
+    type: collection
+    path: content/events
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view: { fields: [title, event_date, hidden], primary: title, sort: [event_date, title], search: [title, title_ne], default: { sort: event_date, order: desc } }
+    fields:
+      - { name: title, type: string, label: "Title (English)", required: true }
+      - { name: title_ne, type: string, label: "Title (नेपाली)" }
+      - { name: event_date, type: date, label: "Date", required: true }
+      - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+      - { name: body, type: text, label: "Description, 2-3 sentences (English)" }
+      - { name: body_ne, type: text, label: "Description, 2-3 sentences (नेपाली)" }
+      - { name: link, type: string, label: "Facebook or Instagram link" }
+      - { name: hidden, type: boolean, label: "Hide from the website", default: false }
+  - name: committees
+    label: "Committees and members (कमिटी)"
+    type: collection
+    path: content/committees
+    filename: "{primary}.json"
+    view: { fields: [number, term], primary: number, sort: [number], default: { sort: number, order: desc } }
+    fields:
+      - { name: number, type: number, label: "Committee number, for example 16. The largest number is the current committee", required: true }
+      - { name: term, type: string, label: "Term (English)" }
+      - { name: term_ne, type: string, label: "Term (नेपाली)" }
+      - { name: photo, type: image, label: "Poster or group photo", options: { extensions: [jpg, jpeg, png, webp] } }
+      - name: members
+        type: object
+        label: "Members, in the order they appear"
+        list: { collapsible: { collapsed: true, summary: "{index}. {name}, {position}" } }
+        fields:
+          - { name: name, type: string, label: "Name (English)", required: true }
+          - { name: name_ne, type: string, label: "Name (नेपाली)" }
+          - { name: position, type: string, label: "Position (English)" }
+          - { name: position_ne, type: string, label: "Position (नेपाली)" }
+          - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+          - { name: batch, type: string, label: "Batch" }
+          - { name: faculty, type: string, label: "Faculty" }
+          - { name: district, type: select, label: "District", options: { values: [{ value: gulmi, label: Gulmi }, { value: arghakhanchi, label: Arghakhanchi }, { value: palpa, label: Palpa }] } }
+  - name: places
+    label: "Places to visit (घुम्ने ठाउँ)"
+    type: collection
+    path: content/places
+    filename: "{primary}.json"
+    view: { fields: [name, district, sort_order], primary: name, sort: [district, sort_order, name], default: { sort: district, order: asc } }
+    fields:
+      - { name: name, type: string, label: "Name (English)", required: true }
+      - { name: name_ne, type: string, label: "Name (नेपाली)" }
+      - { name: district, type: select, label: "District", required: true, options: { values: [{ value: gulmi, label: Gulmi }, { value: arghakhanchi, label: Arghakhanchi }, { value: palpa, label: Palpa }] } }
+      - { name: sort_order, type: number, label: "Order, smaller comes first" }
+      - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+      - { name: photo_caption, type: string, label: "Photo caption (English)" }
+      - { name: photo_caption_ne, type: string, label: "Photo caption (नेपाली)" }
+      - { name: description, type: text, label: "Short summary for the card (English)" }
+      - { name: description_ne, type: text, label: "Short summary for the card (नेपाली)" }
+      - { name: article, type: text, label: "Article, with an empty line between paragraphs (English)" }
+      - { name: article_ne, type: text, label: "Article, with an empty line between paragraphs (नेपाली)" }
+      - { name: photo_credit, type: string, label: "Photo credit" }
+      - { name: photo_link, type: string, label: "Link to the original photo" }
+  - name: alumni
+    label: "Alumni (अलुम्नाइ)"
+    type: collection
+    path: content/alumni
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view: { fields: [name, batch, work], primary: name, sort: [name, batch] }
+    fields:
+      - { name: name, type: string, label: "Name (English)", required: true }
+      - { name: name_ne, type: string, label: "Name (नेपाली)" }
+      - { name: batch, type: string, label: "Batch" }
+      - { name: faculty, type: string, label: "Faculty" }
+      - { name: district, type: select, label: "District", options: { values: [{ value: gulmi, label: Gulmi }, { value: arghakhanchi, label: Arghakhanchi }, { value: palpa, label: Palpa }] } }
+      - { name: work, type: string, label: "Current work (English)" }
+      - { name: work_ne, type: string, label: "Current work (नेपाली)" }
+      - { name: city, type: string, label: "City (English)" }
+      - { name: city_ne, type: string, label: "City (नेपाली)" }
+      - { name: link, type: string, label: "LinkedIn or website" }
+      - { name: message, type: text, label: "Message to juniors (English)" }
+      - { name: message_ne, type: text, label: "Message to juniors (नेपाली)" }
+      - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+  - name: gallery
+    label: "Photo albums (ग्यालेरी)"
+    type: collection
+    path: content/gallery
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view: { fields: [album, taken_on], primary: album, sort: [taken_on, album] }
+    fields:
+      - { name: album, type: string, label: "Album name (English)", required: true }
+      - { name: album_ne, type: string, label: "Album name (नेपाली)" }
+      - { name: photos, type: image, label: "Photos", options: { extensions: [jpg, jpeg, png, webp] }, list: true }
+      - { name: caption, type: string, label: "Caption for these photos (English)" }
+      - { name: caption_ne, type: string, label: "Caption for these photos (नेपाली)" }
+      - { name: district, type: select, label: "District, to show them on its page", options: { values: [{ value: gulmi, label: Gulmi }, { value: arghakhanchi, label: Arghakhanchi }, { value: palpa, label: Palpa }] } }
+      - { name: taken_on, type: date, label: "Date" }
+  - name: categories
+    label: "Extra sections (नयाँ सेक्सन)"
+    type: collection
+    path: content/categories
+    filename: "{primary}.json"
+    view: { fields: [name], primary: name }
+    fields:
+      - { name: name, type: string, label: "Section name, shown in the menu (English)", required: true }
+      - { name: name_ne, type: string, label: "Section name, shown in the menu (नेपाली)" }
+      - { name: description, type: text, label: "Introduction (English)" }
+      - { name: description_ne, type: text, label: "Introduction (नेपाली)" }
+      - { name: sort_order, type: number, label: "Order, smaller comes first" }
+      - name: items
+        type: object
+        label: "Items"
+        list: { collapsible: { collapsed: true, summary: "{index}. {title}" } }
+        fields:
+          - { name: title, type: string, label: "Title (English)", required: true }
+          - { name: title_ne, type: string, label: "Title (नेपाली)" }
+          - { name: subtitle, type: string, label: "Subtitle (English)" }
+          - { name: subtitle_ne, type: string, label: "Subtitle (नेपाली)" }
+          - { name: description, type: text, label: "Description (English)" }
+          - { name: description_ne, type: text, label: "Description (नेपाली)" }
+          - { name: link, type: string, label: "Link" }
+          - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+  - name: contacts
+    label: "Contact people (सम्पर्क)"
+    type: file
+    path: content/contacts.json
+    list: { collapsible: { collapsed: true, summary: "{name}, {role}" } }
+    fields:
+      - { name: name, type: string, label: "Name (English)", required: true }
+      - { name: name_ne, type: string, label: "Name (नेपाली)" }
+      - { name: role, type: string, label: "Role (English)" }
+      - { name: role_ne, type: string, label: "Role (नेपाली)" }
+      - { name: phone, type: string, label: "Phone, public on the website" }
+      - { name: email, type: string, label: "Email, public on the website" }
+  - name: districts
+    label: "Districts (जिल्ला)"
+    type: file
+    path: content/districts.json
+    list: { min: 3, max: 3, collapsible: { collapsed: true, summary: "{name}" } }
+    fields:
+      - { name: slug, type: string, label: "Address in links, do not change", readonly: true }
+      - { name: name, type: string, label: "Name (English)", required: true }
+      - { name: name_ne, type: string, label: "Name (नेपाली)" }
+      - { name: headquarters, type: string, label: "Headquarters (English)" }
+      - { name: headquarters_ne, type: string, label: "Headquarters (नेपाली)" }
+      - { name: area, type: string, label: "Area (English)" }
+      - { name: area_ne, type: string, label: "Area (नेपाली)" }
+      - { name: population, type: string, label: "Population (2021) (English)" }
+      - { name: population_ne, type: string, label: "Population (2021) (नेपाली)" }
+      - { name: description, type: text, label: "Description (English)" }
+      - { name: description_ne, type: text, label: "Description (नेपाली)" }
+      - { name: photo, type: image, label: "Photo", options: { extensions: [jpg, jpeg, png, webp] } }
+  - name: site
+    label: "Site settings (साइट सेटिङ)"
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: site_name, type: string, label: "Site name (English)", required: true }
+      - { name: site_name_ne, type: string, label: "Site name (नेपाली)" }
+      - { name: tagline, type: string, label: "Tagline (English)" }
+      - { name: tagline_ne, type: string, label: "Tagline (नेपाली)" }
+      - { name: about, type: text, label: "About (English)" }
+      - { name: about_ne, type: text, label: "About (नेपाली)" }
+      - { name: hero_photo, type: image, label: "Home page photo, instead of the logo", options: { extensions: [jpg, jpeg, png, webp] } }
+      - { name: address, type: string, label: "Address (English)" }
+      - { name: address_ne, type: string, label: "Address (नेपाली)" }
+      - { name: email, type: string, label: "Email" }
+      - { name: facebook, type: string, label: "Facebook page link" }
+      - { name: instagram, type: string, label: "Instagram link" }
+      - { name: google_verification, type: string, label: "Google Search Console code, do not remove" }

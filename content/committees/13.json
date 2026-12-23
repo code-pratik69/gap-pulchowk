@@ -1,0 +1,68 @@
+{
+  "number": 13,
+  "term": "From June 2024",
+  "term_ne": "जुन २०२४ देखि",
+  "photo": "/photos/committees/13.jpg",
+  "members": [
+    {
+      "name": "Batsal Bhusal",
+      "name_ne": "",
+      "position": "President",
+      "photo": "/photos/members/c13-0.jpg"
+    },
+    {
+      "name": "Roshan Kharel",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c13-1.jpg"
+    },
+    {
+      "name": "Bishal Poudel",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c13-2.jpg"
+    },
+    {
+      "name": "Ghanshyam Bhandari",
+      "name_ne": "",
+      "position": "Secretary",
+      "photo": "/photos/members/c13-3.jpg"
+    },
+    {
+      "name": "Dipson K.C.",
+      "name_ne": "",
+      "position": "Joint Secretary",
+      "photo": "/photos/members/c13-4.jpg"
+    },
+    {
+      "name": "Manoj Subedi",
+      "name_ne": "",
+      "position": "Joint Secretary",
+      "photo": "/photos/members/c13-5.jpg"
+    },
+    {
+      "name": "Sagar Giri",
+      "name_ne": "",
+      "position": "Treasurer",
+      "photo": "/photos/members/c13-6.jpg"
+    },
+    {
+      "name": "Pratap Kunwar Chhetri",
+      "name_ne": "",
+      "position": "Event Manager",
+      "photo": "/photos/members/c13-7.jpg"
+    },
+    {
+      "name": "Ashim Sunar",
+      "name_ne": "",
+      "position": "Librarian",
+      "photo": "/photos/members/c13-8.jpg"
+    },
+    {
+      "name": "Prashant Paudel",
+      "name_ne": "",
+      "position": "Social Media Manager",
+      "photo": "/photos/members/c13-9.jpg"
+    }
+  ]
+}

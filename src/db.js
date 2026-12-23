@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const bcrypt = require('bcryptjs');
 
@@ -64,6 +65,10 @@ for (const c of ['article', 'photo_caption', 'photo_credit', 'photo_link']) {
   if (!db.prepare('PRAGMA table_info(places)').all().some(x => x.name === c)) db.exec(`ALTER TABLE places ADD COLUMN ${c} TEXT DEFAULT ''`);
 }
 
+for (const t of ['posts', 'places']) {
+  if (!db.prepare(`PRAGMA table_info(${t})`).all().some(c => c.name === 'slug')) db.exec(`ALTER TABLE ${t} ADD COLUMN slug TEXT DEFAULT ''`);
+}
+
 // Text columns that also have a Nepali version, stored in "<column>_ne".
 const BILINGUAL = {
   districts: ['name', 'headquarters', 'area', 'population', 'description'],
@@ -93,59 +98,64 @@ function insert(table, values) {
   return run(`INSERT INTO ${table} (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`, ...Object.values(values));
 }
 
-// First-run content. Population is from the 2021 census.
-if (!get('SELECT 1 FROM districts')) {
-  insert('districts', { slug: 'gulmi', name: 'Gulmi', name_ne: 'गुल्मी', headquarters: 'Tamghas', headquarters_ne: 'तम्घास',
-    area: '1,149 sq km', area_ne: '१,१४९ वर्ग कि.मि.', population: '246,494', population_ne: '२,४६,४९४',
-    description: 'A hill district of Lumbini Province, known for bringing coffee farming to Nepal.',
-    description_ne: 'लुम्बिनी प्रदेशको पहाडी जिल्ला। नेपालमा कफी खेती भित्र्याउने जिल्लाका रूपमा गुल्मी चिनिन्छ।' });
-  insert('districts', { slug: 'arghakhanchi', name: 'Arghakhanchi', name_ne: 'अर्घाखाँची', headquarters: 'Sandhikharka', headquarters_ne: 'सन्धिखर्क',
-    area: '1,193 sq km', area_ne: '१,१९३ वर्ग कि.मि.', population: '177,086', population_ne: '१,७७,०८६',
-    description: 'A hill district of Lumbini Province. Pilgrims from the neighbouring districts visit the Supa Deurali temple.',
-    description_ne: 'लुम्बिनी प्रदेशको पहाडी जिल्ला। छिमेकी जिल्लाबाट समेत भक्तजन सुपा देउराली मन्दिर आउँछन्।' });
-  insert('districts', { slug: 'palpa', name: 'Palpa', name_ne: 'पाल्पा', headquarters: 'Tansen', headquarters_ne: 'तानसेन',
-    area: '1,373 sq km', area_ne: '१,३७३ वर्ग कि.मि.', population: '245,027', population_ne: '२,४५,०२७',
-    description: 'A hill district of Lumbini Province. Its headquarters, Tansen, is an old hill town and bazaar.',
-    description_ne: 'लुम्बिनी प्रदेशको पहाडी जिल्ला। सदरमुकाम तानसेन पुरानो पहाडी सहर र बजार हो।' });
+// Content files, edited by hand or in Pages CMS (.pages.yml). They only fill empty tables;
+// on the server, everything is then edited in the admin panel.
+const CONTENT = path.join(__dirname, '..', 'content');
+const read = f => JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8'));
+const folder = dir => (fs.existsSync(path.join(CONTENT, dir)) ? fs.readdirSync(path.join(CONTENT, dir)) : [])
+  .filter(f => f.endsWith('.json')).sort().flatMap(f => {
+    try { return [{ ...read(`${dir}/${f}`), slug: f.slice(0, -5) }]; } catch (e) { console.error(`Skipped content/${dir}/${f}: ${e.message}`); return []; }
+  });
+// "/photos/places/resunga.jpg" -> a copy in the uploads folder
+function photo(value) {
+  if (!value) return '';
+  const from = path.resolve(CONTENT, `.${path.posix.normalize(`/${value}`)}`);
+  if (!from.startsWith(path.join(CONTENT, 'photos') + path.sep) || !fs.existsSync(from)) { console.error(`Photo not found: ${value}`); return ''; }
+  const { name, ext } = path.parse(from);
+  const file = `${name.replace(/[^\w-]+/g, '-').slice(0, 40)}-${createHash('sha1').update(value).digest('hex').slice(0, 8)}${ext.toLowerCase()}`;
+  fs.copyFileSync(from, path.join(UPLOAD_DIR, file));
+  return file;
 }
-
-const DEFAULT_SETTINGS = {
-  site_name: 'GAP Pulchowk', site_name_ne: 'GAP पुल्चोक',
-  tagline: 'Home away from home', tagline_ne: 'घरदेखि टाढा, आफ्नै घर',
-  about: 'The Gulmi Arghakhanchi Palpa Engineering Students’ Society brings together students from three neighbouring districts at Pulchowk Campus.',
-  about_ne: 'गुल्मी अर्घाखाँची पाल्पा इन्जिनियरिङ विद्यार्थी समाजले पुल्चोक क्याम्पसमा तीन छिमेकी जिल्लाका विद्यार्थीलाई जोड्छ।',
-  hero_photo: '', google_verification: 'RjvYoREZmeagbTvrqrEysGZK6lxzhWNjwc_Js_EbZCw',
-  address: 'Pulchowk Campus, Institute of Engineering, Lalitpur, Nepal', address_ne: 'पुल्चोक क्याम्पस, इन्जिनियरिङ अध्ययन संस्थान, ललितपुर',
-  email: 'gappulchowk@pcampus.edu.np',
-  facebook: 'https://www.facebook.com/gap.pulchowk',
-  instagram: 'https://www.instagram.com/gappulchowk',
-};
-for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) {
-  run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', k, v);
+// Keeps only real columns, so a missing or extra field in a file never stops the site.
+function add(table, values, required) {
+  if (required && !String(values[required] ?? '').trim()) { console.error(`Skipped an entry without ${required} in ${table}`); return null; }
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
+  const row = {};
+  for (const c of columns) {
+    const v = values[c];
+    if (v === undefined || v === null) continue;
+    row[c] = c === 'photo' ? photo(v) : typeof v === 'boolean' ? Number(v) : typeof v === 'object' ? JSON.stringify(v) : v;
+  }
+  return insert(table, row).lastInsertRowid;
 }
+const ordinal = n => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 
-// Committees and events collected from GAP Pulchowk's public Facebook posts; place photos are from Wikimedia Commons.
-// Each part only fills an empty table; after that, edit everything in the admin panel.
-const SEED_DIR = path.join(__dirname, '..', 'seed');
-const readSeed = f => JSON.parse(fs.readFileSync(path.join(SEED_DIR, f), 'utf8'));
-const copySeed = (from, name) => { fs.copyFileSync(path.join(SEED_DIR, from), path.join(UPLOAD_DIR, name)); return name; };
+if (!get('SELECT 1 FROM districts')) for (const d of read('districts.json')) add('districts', d, 'slug');
+for (const [k, v] of Object.entries(read('settings.json'))) {
+  run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', k, k === 'hero_photo' ? photo(v) : String(v ?? ''));
+}
 if (process.env.SEED !== '0') {
   if (!get('SELECT 1 FROM committees')) {
-    for (const c of readSeed('committees.json')) {
-      const { lastInsertRowid } = insert('committees', {
-        name: `${c.number}th Executive Committee`, name_ne: `${String(c.number).replace(/\d/g, d => '०१२३४५६७८९'[d])}औँ कार्यसमिति`,
-        term: c.term, term_ne: c.term_ne, photo: copySeed(c.poster, `seed-${c.poster}`),
-        is_current: c.number === 15 ? 1 : 0, sort_order: c.number });
-      c.members.forEach(([name, position, face], i) => insert('members', {
-        committee_id: lastInsertRowid, name, position, photo: copySeed(`faces/${face}`, face), sort_order: i }));
-    }
+    const list = folder('committees').filter(c => Number.isInteger(Number(c.number)) && Number(c.number) > 0).sort((a, b) => a.number - b.number);
+    list.forEach((c, i) => {
+      const n = Number(c.number);
+      const id = add('committees', { ...c, name: `${ordinal(n)} Executive Committee`, name_ne: `${String(n).replace(/\d/g, d => '०१२३४५६७८९'[d])}औँ कार्यसमिति`,
+        is_current: i === list.length - 1, sort_order: n });
+      (c.members || []).forEach((m, k) => add('members', { ...m, committee_id: id, sort_order: k }, 'name'));
+    });
   }
-  if (!get('SELECT 1 FROM posts')) {
-    for (const e of readSeed('events.json')) insert('posts', { ...e, photo: copySeed(`events/${e.photo}`, `seed-${e.photo}`) });
+  if (!get('SELECT 1 FROM posts')) folder('events').forEach(e => add('posts', e, 'title'));
+  if (!get('SELECT 1 FROM places')) folder('places').forEach(p => add('places', p, 'name'));
+  if (!get('SELECT 1 FROM alumni')) folder('alumni').forEach(a => add('alumni', a, 'name'));
+  if (!get('SELECT 1 FROM contacts')) read('contacts.json').forEach((c, i) => add('contacts', { ...c, sort_order: i }, 'name'));
+  if (!get('SELECT 1 FROM gallery')) {
+    folder('gallery').forEach(g => [].concat(g.photos || []).forEach(p => add('gallery', { ...g, photo: p }, 'photo')));
   }
-  if (!get('SELECT 1 FROM places')) {
-    readSeed('places.json').forEach(({ credit = '', link = '', photo, ...p }, i) => insert('places', {
-      ...p, photo_credit: credit, photo_link: link, sort_order: i + 1, photo: photo && copySeed(`places/${photo}`, `seed-place-${photo}`) }));
+  if (!get('SELECT 1 FROM categories')) {
+    folder('categories').forEach(c => {
+      const id = add('categories', c, 'name');
+      if (id) (c.items || []).forEach((x, i) => add('entries', { ...x, category_id: id, sort_order: i }, 'title'));
+    });
   }
 }
 

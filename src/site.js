@@ -38,8 +38,8 @@ module.exports = lang => {
         ...(res.locals.hasGallery ? ['/gallery'] : []),
         ...res.locals.districts.map(d => `/districts/${d.slug}`),
         ...res.locals.categories.map(c => `/c/${c.id}`),
-        ...all('SELECT id FROM places').map(p => `/places/${p.id}`),
-        ...all('SELECT id FROM posts WHERE hidden = 0').map(p => `/events/${p.id}`)];
+        ...all('SELECT id, slug FROM places').map(p => `/places/${p.slug || p.id}`),
+        ...all('SELECT id, slug FROM posts WHERE hidden = 0').map(p => `/events/${p.slug || p.id}`)];
       const loc = p => encodeURI(res.locals.abs(p)).replace(/&/g, '&amp;');
       res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
         pages.flatMap(p => [p, `/ne${p}`.replace(/\/$/, '')]).map(p => `<url><loc>${loc(p)}</loc></url>`).join('\n')}\n</urlset>\n`);
@@ -69,7 +69,7 @@ module.exports = lang => {
     res.render('events', { title: 'Events', years });
   });
   router.get('/events/:id', (req, res, next) => {
-    const p = get('SELECT * FROM posts WHERE id = ? AND hidden = 0', req.params.id);
+    const p = get('SELECT * FROM posts WHERE (slug = ? OR id = ?) AND hidden = 0', req.params.id, req.params.id);
     if (!p) return next();
     res.render('event', { title: res.locals.tr(p, 'title'), desc: res.locals.tr(p, 'body'), image: p.photo, p });
   });
@@ -107,7 +107,7 @@ module.exports = lang => {
       groups: res.locals.districts.map(d => ({ d, places: rows.filter(p => p.district === d.slug) })).filter(g => g.places.length) });
   });
   router.get('/places/:id', (req, res, next) => {
-    const p = get('SELECT * FROM places WHERE id = ?', req.params.id);
+    const p = get('SELECT * FROM places WHERE slug = ? OR id = ?', req.params.id, req.params.id);
     if (!p) return next();
     res.render('place', { title: res.locals.tr(p, 'name'), desc: res.locals.tr(p, 'description'), image: p.photo, p, d: res.locals.districts.find(x => x.slug === p.district),
       more: all('SELECT * FROM places WHERE district = ? AND id <> ? ORDER BY sort_order, id', p.district, p.id) });

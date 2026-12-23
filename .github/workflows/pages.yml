@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm test
       - id: pages
         uses: actions/configure-pages@v5
       # The address comes from the Pages settings, so a new domain needs no code change

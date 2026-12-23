@@ -1,0 +1,164 @@
+{
+  "number": 15,
+  "term": "From June 2026",
+  "term_ne": "जुन २०२६ देखि",
+  "photo": "/photos/committees/15.jpg",
+  "members": [
+    {
+      "name": "Manoj B.K.",
+      "name_ne": "",
+      "position": "President",
+      "photo": "/photos/members/c15-0.jpg"
+    },
+    {
+      "name": "Pratik Singh Thapa",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c15-3.jpg"
+    },
+    {
+      "name": "Kaushal Ghimire",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c15-2.jpg"
+    },
+    {
+      "name": "Samita Regmi",
+      "name_ne": "",
+      "position": "Vice-President",
+      "photo": "/photos/members/c15-1.jpg"
+    },
+    {
+      "name": "Shishir Gyawali",
+      "name_ne": "",
+      "position": "Secretary",
+      "photo": "/photos/members/c15-4.jpg"
+    },
+    {
+      "name": "Karoon Ghimire",
+      "name_ne": "",
+      "position": "Vice-Secretary",
+      "photo": "/photos/members/c15-5.jpg"
+    },
+    {
+      "name": "Tirtharaj Paudyal",
+      "name_ne": "",
+      "position": "Vice-Secretary",
+      "photo": "/photos/members/c15-6.jpg"
+    },
+    {
+      "name": "Mohit Khanal",
+      "name_ne": "",
+      "position": "Treasurer",
+      "photo": "/photos/members/c15-7.jpg"
+    },
+    {
+      "name": "Sangam Poudel",
+      "name_ne": "",
+      "position": "Event Management",
+      "photo": "/photos/members/c15-8.jpg"
+    },
+    {
+      "name": "Ayush Bhandari",
+      "name_ne": "",
+      "position": "Event Management",
+      "photo": "/photos/members/c15-9.jpg"
+    },
+    {
+      "name": "Pradip Gyawali",
+      "name_ne": "",
+      "position": "Event Management",
+      "photo": "/photos/members/c15-10.jpg"
+    },
+    {
+      "name": "Roshan Gyawali",
+      "name_ne": "",
+      "position": "Sponsorship",
+      "photo": "/photos/members/c15-11.jpg"
+    },
+    {
+      "name": "Asmita Sunar",
+      "name_ne": "",
+      "position": "Sponsorship",
+      "photo": "/photos/members/c15-12.jpg"
+    },
+    {
+      "name": "Sakar Kunwar",
+      "name_ne": "",
+      "position": "Sponsorship",
+      "photo": "/photos/members/c15-13.jpg"
+    },
+    {
+      "name": "Kushal Pangeni",
+      "name_ne": "",
+      "position": "Graphics Team",
+      "photo": "/photos/members/c15-14.jpg"
+    },
+    {
+      "name": "Nishan Pandey",
+      "name_ne": "",
+      "position": "Graphics Team",
+      "photo": "/photos/members/c15-15.jpg"
+    },
+    {
+      "name": "Sagar Khanal",
+      "name_ne": "",
+      "position": "Creative Team",
+      "photo": "/photos/members/c15-16.jpg"
+    },
+    {
+      "name": "Bidhata Bhusal",
+      "name_ne": "",
+      "position": "Creative Team",
+      "photo": "/photos/members/c15-17.jpg"
+    },
+    {
+      "name": "Darshana Gaha",
+      "name_ne": "",
+      "position": "Creative Team",
+      "photo": "/photos/members/c15-18.jpg"
+    },
+    {
+      "name": "Baibhawa Ghimire",
+      "name_ne": "",
+      "position": "Member",
+      "photo": "/photos/members/c15-19.jpg"
+    },
+    {
+      "name": "Niraj Pandey",
+      "name_ne": "",
+      "position": "Member",
+      "photo": "/photos/members/c15-20.jpg"
+    },
+    {
+      "name": "Satya Ghimire",
+      "name_ne": "",
+      "position": "Member",
+      "photo": "/photos/members/c15-21.jpg"
+    },
+    {
+      "name": "Ashim Sunar",
+      "name_ne": "",
+      "position": "Advisor",
+      "photo": "/photos/members/c15-adv-ashim.jpg"
+    },
+    {
+      "name": "Pujan Ghimire",
+      "name_ne": "",
+      "position": "Advisor",
+      "photo": "/photos/members/c15-adv-pujan.jpg"
+    },
+    {
+      "name": "Sujal Gyawali",
+      "name_ne": "",
+      "position": "Advisor",
+      "photo": "/photos/members/c15-adv-sujal.jpg"
+    },
+    {
+      "name": "Prabesh Pandey",
+      "name_ne": "",
+      "position": "Advisor",
+      "photo": "/photos/members/c15-adv-prabesh.jpg"
+    }
+  ]
+}
