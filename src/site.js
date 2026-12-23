@@ -2,6 +2,13 @@ const express = require('express');
 const { all, get, run } = require('./db');
 const i18n = require('./i18n');
 const calendar = require('./calendar');
+const fs = require('node:fs');
+const path = require('node:path');
+const { createHash } = require('node:crypto');
+
+// "/style.css?v=1a2b3c": a changed file gets a new address, so browsers never mix an old design with a new page.
+const versions = Object.fromEntries(['style.css', 'calendar.js'].map(f => [f,
+  createHash('sha1').update(fs.readFileSync(path.join(__dirname, '..', 'public', f))).digest('hex').slice(0, 8)]));
 
 const sent = new Map(); // ip -> timestamps, for the contact form
 const EVENT_ORDER = "ORDER BY event_date = '', event_date DESC, id DESC";
@@ -18,6 +25,7 @@ module.exports = lang => {
     const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
     const site = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
     Object.assign(res.locals, {
+      asset: f => `/${f}?v=${versions[f]}`,
       isStatic: process.env.STATIC_SITE === '1',
       abs: p => site + (p.startsWith('/') ? p : `/${p}`),
       s: Object.fromEntries(all('SELECT * FROM settings').map(x => [x.key, x.value])),
