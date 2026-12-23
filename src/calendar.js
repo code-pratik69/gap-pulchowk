@@ -10,19 +10,23 @@ const AD = [['Jan', 'जनवरी'], ['Feb', 'फेब्रुअरी'], 
   ['Aug', 'अगस्ट'], ['Sep', 'सेप्टेम्बर'], ['Oct', 'अक्टोबर'], ['Nov', 'नोभेम्बर'], ['Dec', 'डिसेम्बर']];
 const WEEK = [['Sun', 'आइत'], ['Mon', 'सोम'], ['Tue', 'मंगल'], ['Wed', 'बुध'], ['Thu', 'बिही'], ['Fri', 'शुक्र'], ['Sat', 'शनि']];
 // In order of importance: a day with several occasions takes the colour of the first one.
-const KINDS = [['holiday', 'Public holiday'], ['some', 'Holiday for some'], ['gap', 'GAP event'], ['academic', 'Campus and exams'], ['festival', 'Festival'], ['day', 'Special day']];
+const KINDS = [['holiday', 'Holiday for all'], ['some', 'Holiday for some'], ['gap', 'GAP event'], ['academic', 'Campus and exams'],
+  ['exam', 'Exam'], ['entrance', 'Entrance exam'], ['break', 'Campus break'], ['festival', 'Festival'], ['day', 'Special day'], ['class', 'Classes']];
+// The academic calendar leaves out festivals and special days, so that classes and exams stand out.
+const ACADEMIC = ['holiday', 'some', 'gap', 'academic', 'exam', 'entrance', 'break', 'class'];
 
 const DAY = 24 * 3600_000;
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(v).toJSON()?.startsWith(v);
 const plus = (iso, n) => new Date(Date.parse(iso) + n * DAY).toISOString().slice(0, 10);
 
-function load(events) {
+function load(events, academic = false) {
   const latest = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => /^\d{4}\.json$/.test(f)).sort() : [];
   return latest.map(f => {
     const c = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
-    const own = (c.occasions || []).filter(o => o && o.title && isDate(o.date) && KINDS.some(([k]) => k === o.kind))
+    const all = academic ? [...(c.occasions || []), ...(c.academic || [])].filter(o => ACADEMIC.includes(o?.kind)) : c.occasions || [];
+    const own = all.filter(o => o && o.title && isDate(o.date) && KINDS.some(([k]) => k === o.kind))
       .map(o => ({ ...o, end: isDate(o.end) && o.end > o.date ? o.end : o.date }));
-    const gap = events.filter(e => isDate(e.event_date)).map(e => ({ date: e.event_date, end: e.event_date, kind: 'gap', title: e.title, title_ne: e.title_ne, href: `/events/${e.slug || e.id}` }));
+    const gap = events.filter(e => isDate(e.event_date)).map(e => ({ date: e.event_date, end: e.event_date, kind: 'gap', title: e.title, title_ne: e.title_ne, photo: e.photo, href: `/events/${e.slug || e.id}` }));
     const rank = o => KINDS.findIndex(([k]) => k === o.kind);
     const list = [...own, ...gap].sort((a, b) => a.date.localeCompare(b.date) || rank(a) - rank(b));
 

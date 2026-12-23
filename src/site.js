@@ -43,7 +43,7 @@ module.exports = lang => {
   if (lang === 'en') {
     router.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${res.locals.abs('/sitemap.xml')}\n`));
     router.get('/sitemap.xml', (req, res) => {
-      const pages = ['/', '/events', '/committees', '/alumni', '/districts', '/places', '/calendar', '/contact',
+      const pages = ['/', '/events', '/committees', '/alumni', '/districts', '/places', '/calendar', '/calendar/academic', '/contact',
         ...(res.locals.hasGallery ? ['/gallery'] : []),
         ...res.locals.districts.map(d => `/districts/${d.slug}`),
         ...res.locals.categories.map(c => `/c/${c.id}`),
@@ -110,10 +110,12 @@ module.exports = lang => {
     });
   });
 
-  router.get('/calendar', (req, res) => {
+  for (const academic of [false, true]) router.get(academic ? '/calendar/academic' : '/calendar', (req, res) => {
     const { load, ...names } = calendar;
-    res.render('calendar', { title: 'Nepali calendar', desc: res.locals.t('Public holidays, festivals and GAP events in one place.'),
-      years: load(all('SELECT * FROM posts WHERE hidden = 0')), ...names });
+    const events = all("SELECT * FROM posts WHERE hidden = 0 AND event_date <> '' ORDER BY event_date DESC");
+    res.render('calendar', { academic, events, years: load(events, academic), ...names,
+      title: academic ? 'Academic calendar' : 'Nepali calendar',
+      desc: res.locals.t(academic ? 'Class, exam and holiday dates of the Institute of Engineering.' : 'Public holidays, festivals and GAP events in one place.') });
   });
   router.get('/places', (req, res) => {
     const rows = all('SELECT * FROM places ORDER BY sort_order, id');

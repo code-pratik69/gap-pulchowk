@@ -30,7 +30,7 @@ const multipart = (data, files = []) => {
 };
 
 test('public pages load', async () => {
-  for (const u of ['/', '/committees', '/alumni', '/events', '/districts', '/ne', '/ne/events', '/ne/committees', '/ne/contact', '/gallery', '/places', '/ne/places', '/calendar', '/ne/calendar', '/contact', '/districts/gulmi', '/districts/palpa', '/districts/arghakhanchi']) {
+  for (const u of ['/', '/committees', '/alumni', '/events', '/districts', '/ne', '/ne/events', '/ne/committees', '/ne/contact', '/gallery', '/places', '/ne/places', '/calendar', '/ne/calendar', '/calendar/academic', '/ne/calendar/academic', '/contact', '/districts/gulmi', '/districts/palpa', '/districts/arghakhanchi']) {
     assert.strictEqual((await req(u)).status, 200, u);
   }
 });
@@ -260,4 +260,7 @@ test('the Nepali calendar matches known dates', () => {
   assert.strictEqual(y.months[9].weeks[0].indexOf(magh1), 5, 'Magh 1 is a Friday');
   assert.deepStrictEqual(magh1.on.map(o => o.kind), ['holiday', 'gap']);
   assert.ok(y.months[6].occasions.some(o => o.title === 'Dashain holiday'), 'a holiday that started last month is still listed');
+  const [a] = load([], true);
+  const day = iso => a.months.flatMap(m => m.weeks.flat()).find(c => c?.iso === iso).on.map(o => o.kind);
+  assert.deepStrictEqual([day('2026-11-30'), day('2026-12-01'), day('2027-03-26'), day('2027-03-29')], [[], ['class'], ['class'], ['exam']], 'Mangsir 15 to Chaitra 12, exams from Chaitra 15');
 });

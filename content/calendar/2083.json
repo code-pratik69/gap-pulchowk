@@ -583,5 +583,97 @@
       "note": "Kathmandu Valley",
       "note_ne": "काठमाडौँ उपत्यका"
     }
+  ],
+  "academic": [
+    {
+      "date": "2026-04-14",
+      "end": "2026-05-04",
+      "kind": "exam",
+      "title": "Regular exams",
+      "title_ne": "नियमित परीक्षा",
+      "note": "BE/B.Arch V/II 2077, IV/II 2078, III/II 2079, III/I 2080, II/I 2081, I/I 2082. MSc I/II only until Baisakh 14",
+      "note_ne": "BE/B.Arch V/II २०७७, IV/II २०७८, III/II २०७९, III/I २०८०, II/I २०८१, I/I २०८२। MSc I/II को वैशाख १४ सम्म मात्र"
+    },
+    {
+      "date": "2026-05-03",
+      "end": "2026-05-09",
+      "kind": "break",
+      "title": "Semester break",
+      "title_ne": "सेमेस्टर बिदा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-05-15",
+      "end": "2026-08-30",
+      "kind": "class",
+      "title": "Regular classes",
+      "title_ne": "नियमित कक्षा",
+      "note": "BE/B.Arch V/I 2078, IV/I 2079, III/II 2080, II/II 2081, I/II 2082. MSc I/I, II/I",
+      "note_ne": "BE/B.Arch V/I २०७८, IV/I २०७९, III/II २०८०, II/II २०८१, I/II २०८२। MSc I/I, II/I"
+    },
+    {
+      "date": "2026-06-29",
+      "end": "2026-07-31",
+      "kind": "entrance",
+      "title": "BE/B.Arch entrance exam period",
+      "title_ne": "BE/B.Arch प्रवेश परीक्षाको अवधि",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-08-31",
+      "end": "2026-10-10",
+      "kind": "exam",
+      "title": "Regular exams",
+      "title_ne": "नियमित परीक्षा",
+      "note": "BE/B.Arch V/I 2078, IV/I 2079, III/II 2080, II/II 2081, I/II 2082. MSc I/I, II/I",
+      "note_ne": "BE/B.Arch V/I २०७८, IV/I २०७९, III/II २०८०, II/II २०८१, I/II २०८२। MSc I/I, II/I"
+    },
+    {
+      "date": "2026-09-26",
+      "end": "2026-10-10",
+      "kind": "break",
+      "title": "Semester break",
+      "title_ne": "सेमेस्टर बिदा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-10-11",
+      "end": "2026-11-15",
+      "kind": "break",
+      "title": "Dashain and Tihar vacation",
+      "title_ne": "दशैँ तिहार बिदा",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2026-12-01",
+      "end": "2027-03-26",
+      "kind": "class",
+      "title": "Regular classes",
+      "title_ne": "नियमित कक्षा",
+      "note": "BE/B.Arch V/II 2078, IV/II 2079, IV/I 2080, III/I 2081, II/I 2082, I/I 2083. MSc I/II, II/II",
+      "note_ne": "BE/B.Arch V/II २०७८, IV/II २०७९, IV/I २०८०, III/I २०८१, II/I २०८२, I/I २०८३। MSc I/II, II/II"
+    },
+    {
+      "date": "2027-01-29",
+      "end": "2027-02-27",
+      "kind": "entrance",
+      "title": "MSc entrance exam period",
+      "title_ne": "MSc प्रवेश परीक्षाको अवधि",
+      "note": "",
+      "note_ne": ""
+    },
+    {
+      "date": "2027-03-29",
+      "end": "2027-04-13",
+      "kind": "exam",
+      "title": "Regular exams",
+      "title_ne": "नियमित परीक्षा",
+      "note": "BE/B.Arch V/II 2078, IV/II 2079, IV/I 2080, III/I 2081, II/I 2082, I/I 2083. MSc I/II, II/II",
+      "note_ne": "BE/B.Arch V/II २०७८, IV/II २०७९, IV/I २०८०, III/I २०८१, II/I २०८२, I/I २०८३। MSc I/II, II/II"
+    }
   ]
 }
