@@ -77,6 +77,15 @@
       "photo": "/photos/members/c14-11.jpg"
     },
     {
+      "name": "Pratik Singh Thapa",
+      "name_ne": "",
+      "position": "Creative Lead",
+      "photo": "/photos/pratik-1.jpg",
+      "batch": "2081",
+      "faculty": "Computer",
+      "district": "gulmi"
+    },
+    {
       "name": "Arundip Adhikari",
       "name_ne": "",
       "position": "PR Manager",
@@ -87,15 +96,6 @@
       "name_ne": "",
       "position": "PR Manager",
       "photo": "/photos/members/c14-13.jpg"
-    },
-    {
-      "name": "Pratik Singh Thapa",
-      "name_ne": "",
-      "position": "Creative Lead",
-      "photo": "/photos/pratik-1.jpg",
-      "batch": "2081",
-      "faculty": "Computer",
-      "district": "gulmi"
     },
     {
       "name": "Prabesh Pandey",
