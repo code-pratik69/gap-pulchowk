@@ -9,6 +9,9 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.6 var(--body);color:var(--ink);background:#fff;overflow-wrap:break-word}
+/* Short pages: the footer stays at the bottom of the screen */
+body:not(.admin){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:not(.admin)>main{flex:1 0 auto}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--pine);text-underline-offset:.2em}
 p{margin:0 0 1em}
