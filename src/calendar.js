@@ -10,7 +10,7 @@ const AD = [['Jan', 'जनवरी'], ['Feb', 'फेब्रुअरी'], 
   ['Aug', 'अगस्ट'], ['Sep', 'सेप्टेम्बर'], ['Oct', 'अक्टोबर'], ['Nov', 'नोभेम्बर'], ['Dec', 'डिसेम्बर']];
 const WEEK = [['Sun', 'आइत'], ['Mon', 'सोम'], ['Tue', 'मंगल'], ['Wed', 'बुध'], ['Thu', 'बिही'], ['Fri', 'शुक्र'], ['Sat', 'शनि']];
 // In order of importance: a day with several occasions takes the colour of the first one.
-const KINDS = [['holiday', 'Holiday for all'], ['some', 'Holiday for some'], ['gap', 'GAP event'], ['academic', 'Campus and exams'],
+const KINDS = [['holiday', 'Holiday for all'], ['some', 'Holiday for some'], ['academic', 'Semester dates'], ['gap', 'GAP event'],
   ['exam', 'Exam'], ['entrance', 'Entrance exam'], ['break', 'Campus break'], ['festival', 'Festival'], ['day', 'Special day'], ['class', 'Classes']];
 // The academic calendar leaves out festivals and special days, so that classes and exams stand out.
 const ACADEMIC = ['holiday', 'some', 'gap', 'academic', 'exam', 'entrance', 'break', 'class'];

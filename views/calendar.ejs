@@ -7,17 +7,17 @@
    const main = on => KINDS.map(([k]) => k).find(k => on.some(o => o.kind === k));
    const long = k => ['class', 'exam', 'entrance', 'break'].includes(k);
    // Inside a long holiday, the name of the day itself says more than "Dashain holiday".
-   // Classes and exams run for weeks, so they are named only where they begin, end or enter a new month.
+   // Classes and exams run for weeks, so they are named only where they begin or enter a new month.
    const names = (c, first) => {
-     const list = c.on.filter(o => !long(o.kind) || o.date === c.iso || (o.kind === 'class' ? o.end === c.iso : c.iso === first));
-     const own = list.filter(o => o.end === o.date), order = ['exam', 'entrance', 'break', 'holiday', 'festival', 'gap', 'academic', 'some', 'day', 'class'];
+     const list = c.on.filter(o => !long(o.kind) || o.date === c.iso || (o.kind !== 'class' && c.iso === first));
+     const own = list.filter(o => o.end === o.date), order = ['academic', 'exam', 'entrance', 'break', 'holiday', 'festival', 'gap', 'some', 'day', 'class'];
      return (own.length && !list.some(o => long(o.kind)) ? own : list).slice().sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
    };
-   const cellName = (o, iso) => o.kind === 'class' ? t(o.end === iso ? 'Classes end' : 'Classes start') : tr(o, 'title');
+   const cellName = (o, iso) => o.kind === 'class' ? t('Classes start') : tr(o, 'title');
    const all = years.flatMap(y => y.months.map(m => ({ ...m, year: y.year, id: `m${y.year}-${m.index + 1}` })));
    const kinds = KINDS.filter(([k]) => all.some(m => m.occasions.some(o => o.kind === k)));
-   const groups = academic ? [['Classes and exams', ['class', 'exam', 'entrance', 'break', 'academic']], ['Holidays', ['holiday', 'some']]]
-     : [['Holidays', ['holiday', 'some']], ['Festivals and special days', ['festival', 'day', 'academic']]]; %>
+   const groups = academic ? [['Classes and exams', ['academic', 'class', 'exam', 'entrance', 'break']], ['Holidays', ['holiday', 'some']]]
+     : [['Semester dates', ['academic']], ['Holidays', ['holiday', 'some']], ['Festivals and special days', ['festival', 'day']]]; %>
 <div class="wrap page calendar<%= academic ? ' academic' : '' %>" id="calendar">
   <div class="calendar-top">
     <h1><%= t(title) %></h1>

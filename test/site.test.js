@@ -262,5 +262,5 @@ test('the Nepali calendar matches known dates', () => {
   assert.ok(y.months[6].occasions.some(o => o.title === 'Dashain holiday'), 'a holiday that started last month is still listed');
   const [a] = load([], true);
   const day = iso => a.months.flatMap(m => m.weeks.flat()).find(c => c?.iso === iso).on.map(o => o.kind);
-  assert.deepStrictEqual([day('2026-11-30'), day('2026-12-01'), day('2027-03-26'), day('2027-03-29')], [[], ['class'], ['class'], ['exam']], 'Mangsir 15 to Chaitra 12, exams from Chaitra 15');
+  assert.deepStrictEqual([day('2026-11-30'), day('2026-12-01'), day('2027-03-26'), day('2027-03-29')], [[], ['class'], ['class', 'academic'], ['exam']], 'Mangsir 15 to Chaitra 12, exams from Chaitra 15');
 });

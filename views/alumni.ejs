@@ -1,13 +1,7 @@
 <%- include('partials/head') %>
 <div class="wrap page">
   <h1><%= t('Alumni') %></h1>
-  <p class="lead"><%= t('Former members of GAP Pulchowk, and Pulchowk graduates from Gulmi, Arghakhanchi and Palpa.') %></p>
-  <% if (former.length) { %>
-    <section class="year">
-      <h2><%= t('Former GAP committee members') %></h2>
-      <ul class="name-list columns"><% former.forEach(p => { %><li><%= tr(p, 'name') %></li><% }) %></ul>
-    </section>
-  <% } %>
+  <p class="lead"><%= t('Pulchowk graduates from Gulmi, Arghakhanchi and Palpa.') %></p>
   <% if (total) { %>
     <% if (!isStatic) { %><form class="filter" method="get">
       <input type="search" name="q" value="<%= q %>" placeholder="<%= t('Name, batch, faculty or workplace') %>" aria-label="<%= t('Search') %>">
@@ -18,15 +12,14 @@
       <button class="button"><%= t('Search') %></button>
     </form><% } %>
     <% if (!rows.length) { %><p class="empty"><%= t('No one matches this search. Try a shorter name.') %></p><% } %>
-    <h2><%= t('Pulchowk graduates from our districts') %></h2>
     <div class="by-district"><% [...districts, null].forEach(d => { const list = rows.filter(p => (d ? p.district === d.slug : !p.district)); if (!list.length) return; %>
       <section>
-        <h3><%= d ? tr(d, 'name') : t('Other') %></h3>
+        <h2><%= d ? tr(d, 'name') : t('Other') %></h2>
         <ul class="name-list"><% list.forEach(p => { %><li><%= tr(p, 'name') %></li><% }) %></ul>
       </section>
     <% }) %></div>
   <% } %>
-  <div class="invite<%= total || former.length ? ' after' : '' %>">
+  <div class="invite<%= total ? ' after' : '' %>">
     <h2><%= t('Did you study at Pulchowk?') %></h2>
     <p><%= t('Our alumni list is just starting. Send us your name, batch and current work, and we will add you.') %></p>
     <a class="button" href="<%= u('/contact') %>"><%= t('Send your details') %></a>

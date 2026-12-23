@@ -96,11 +96,7 @@ module.exports = lang => {
       WHERE (? = '' OR a.district = ?)
         AND (? = '' OR instr(lower(a.name || ' ' || a.name_ne || ' ' || a.batch || ' ' || a.faculty || ' ' || a.work || ' ' || a.work_ne || ' ' || a.city), lower(?)) > 0)
       ORDER BY a.batch DESC, a.name`, district, district, q, q);
-    // Everyone from an earlier committee who is not in the current one, each name once. A new committee updates this by itself.
-    const former = q || district ? [] : all(`SELECT m.name, max(m.name_ne) AS name_ne FROM members m JOIN committees c ON c.id = m.committee_id WHERE c.is_current = 0
-      AND NOT EXISTS (SELECT 1 FROM members x JOIN committees y ON y.id = x.committee_id WHERE y.is_current = 1 AND lower(x.name) = lower(m.name))
-      AND NOT EXISTS (SELECT 1 FROM alumni a WHERE lower(a.name) = lower(m.name)) GROUP BY lower(m.name) ORDER BY lower(m.name)`);
-    res.render('alumni', { title: 'Alumni', former, rows, q, district, total: get('SELECT COUNT(*) n FROM alumni').n });
+    res.render('alumni', { title: 'Alumni', rows, q, district, total: get('SELECT COUNT(*) n FROM alumni').n });
   });
 
   router.get('/districts', (req, res) => res.render('districts', { title: 'Districts' }));

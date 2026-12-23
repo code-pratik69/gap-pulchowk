@@ -98,7 +98,7 @@ h3{font-size:1.2rem}
 .photos figcaption{color:var(--muted);font-size:.95rem;margin-top:6px}
 
 /* Calendar: --k is the text colour of a category, --bg its cell colour */
-.k-holiday{--k:#c0261a;--bg:#fdecea}.k-some{--k:#a04a06;--bg:#fff3e2}.k-gap{--k:#123528;--bg:#e3efe7}.k-academic{--k:#1f5fa8;--bg:#e8f1fb}.k-festival{--k:#4a7412;--bg:#f2f8e2}.k-day{--k:#4b5f8a;--bg:#eef1f8}.k-exam{--k:#1f5fa8;--bg:#dfebfa}.k-entrance{--k:#6b3fa0;--bg:#f1eafa}.k-break{--k:#4a7412;--bg:#eef6da}.k-class{--k:#456176;--bg:#fff}
+.k-holiday{--k:#c0261a;--bg:#fdecea}.k-some{--k:#a04a06;--bg:#fff3e2}.k-gap{--k:#123528;--bg:#e3efe7}.k-academic{--k:#0f4580;--bg:#b9d5f5}.k-festival{--k:#4a7412;--bg:#f2f8e2}.k-day{--k:#4b5f8a;--bg:#eef1f8}.k-exam{--k:#1f5fa8;--bg:#dfebfa}.k-entrance{--k:#6b3fa0;--bg:#f1eafa}.k-break{--k:#4a7412;--bg:#eef6da}.k-class{--k:#456176;--bg:#fff}
 .calendar-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:12px}
 .calendar-top h1{margin:0}
 .which{display:flex;border:1px solid #cfd8d2;border-radius:999px;padding:3px}
@@ -178,11 +178,9 @@ h3{font-size:1.2rem}
 
 /* Alumni */
 .name-list{list-style:none;margin:12px 0 0;padding:0;font-size:1.1rem}
-.name-list.columns{margin-bottom:clamp(36px,5vw,56px)}
 .name-list li{padding:9px 0 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.name-list.columns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:0 32px}
 .by-district{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px 32px}
-.by-district h3{margin:0}
+.by-district h2{margin:0}
 
 /* Districts */
 .districts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:20px}

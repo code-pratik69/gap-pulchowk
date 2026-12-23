@@ -142,7 +142,7 @@ content:
         fields:
           - { name: date, type: date, label: "Date (AD)", required: true }
           - { name: end, type: date, label: "Last day, only if it is longer than one day" }
-          - { name: kind, type: select, label: "Category", required: true, options: { values: [{ value: holiday, label: Holiday for all }, { value: some, label: Holiday for some }, { value: academic, label: Campus and exams }, { value: festival, label: Festival }, { value: day, label: Special day }, { value: gap, label: GAP event }] } }
+          - { name: kind, type: select, label: "Category", required: true, options: { values: [{ value: holiday, label: Holiday for all }, { value: some, label: Holiday for some }, { value: academic, label: Semester dates }, { value: festival, label: Festival }, { value: day, label: Special day }, { value: gap, label: GAP event }] } }
           - { name: title, type: string, label: "Name (English)", required: true }
           - { name: title_ne, type: string, label: "Name (नेपाली)" }
           - { name: note, type: string, label: "Who has the holiday, or a short note (English)" }

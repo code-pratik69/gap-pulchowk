@@ -80,6 +80,15 @@
       "note_ne": ""
     },
     {
+      "date": "2026-05-04",
+      "end": "",
+      "kind": "academic",
+      "title": "Semester ends",
+      "title_ne": "सेमेस्टर सकिने",
+      "note": "Last day of regular exams",
+      "note_ne": "नियमित परीक्षाको अन्तिम दिन"
+    },
+    {
       "date": "2026-05-29",
       "end": "",
       "kind": "holiday",
@@ -170,6 +179,15 @@
       "note_ne": "काठमाडौँ उपत्यका र नेवार समुदाय"
     },
     {
+      "date": "2026-08-30",
+      "end": "",
+      "kind": "academic",
+      "title": "Classes end",
+      "title_ne": "कक्षा सकिने",
+      "note": "",
+      "note_ne": ""
+    },
+    {
       "date": "2026-09-04",
       "end": "",
       "kind": "holiday",
@@ -240,6 +258,15 @@
       "title_ne": "जितिया पर्व",
       "note": "Women who observe it",
       "note_ne": "पर्व मनाउने महिला"
+    },
+    {
+      "date": "2026-10-10",
+      "end": "",
+      "kind": "academic",
+      "title": "Semester ends",
+      "title_ne": "सेमेस्टर सकिने",
+      "note": "Last day of regular exams",
+      "note_ne": "नियमित परीक्षाको अन्तिम दिन"
     },
     {
       "date": "2026-10-11",
@@ -575,6 +602,15 @@
       "note_ne": "तराईका जिल्ला"
     },
     {
+      "date": "2027-03-26",
+      "end": "",
+      "kind": "academic",
+      "title": "Classes end",
+      "title_ne": "कक्षा सकिने",
+      "note": "",
+      "note_ne": ""
+    },
+    {
       "date": "2027-04-06",
       "end": "",
       "kind": "some",
@@ -582,6 +618,15 @@
       "title_ne": "घोडेजात्रा",
       "note": "Kathmandu Valley",
       "note_ne": "काठमाडौँ उपत्यका"
+    },
+    {
+      "date": "2027-04-13",
+      "end": "",
+      "kind": "academic",
+      "title": "Semester ends",
+      "title_ne": "सेमेस्टर सकिने",
+      "note": "Last day of regular exams",
+      "note_ne": "नियमित परीक्षाको अन्तिम दिन"
     }
   ],
   "academic": [
