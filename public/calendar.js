@@ -11,10 +11,12 @@
     months.forEach(m => { m.hidden = m.id !== id; });
     links.forEach(a => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
-  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); show(a.hash.slice(1)); }));
+  root.querySelectorAll('.months a, .step').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); show(a.hash.slice(1)); }));
   const now = months.find(m => m.dataset.first <= today && today <= m.dataset.last);
   show(location.hash.slice(1)); // a shared link to one month
   if (!months.some(m => m.hidden)) show((now || months[0]).id);
+  const back = root.querySelector('.to-today');
+  if (now) { back.hidden = false; back.addEventListener('click', () => { history.replaceState(null, '', location.pathname); show(now.id); }); }
   const cell = root.querySelector(`td[data-date="${today}"]`);
   if (cell) { cell.classList.add('today'); cell.setAttribute('aria-current', 'date'); }
 

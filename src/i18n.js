@@ -30,6 +30,7 @@ const ne = {
   'Dashboard': 'ड्यासबोर्ड', 'Messages': 'सन्देशहरू', 'Site settings': 'साइट सेटिङ', 'Account': 'खाता', 'View site': 'साइट हेर्नुहोस्',
   'Write to us by email or on our Facebook page.': 'इमेल वा फेसबुक पेजबाट हामीलाई लेख्नुहोस्।', 'Send an email': 'इमेल पठाउने',
   'Calendar': 'पात्रो', 'Nepali calendar': 'नेपाली पात्रो', 'Public holidays, festivals and GAP events in one place.': 'सार्वजनिक बिदा, चाडपर्व र GAP का इभेन्ट एकै ठाउँमा।',
+  'Today': 'आज', 'Months': 'महिना', 'Previous month': 'अघिल्लो महिना', 'Next month': 'अर्को महिना',
   'Coming up': 'अब आउँदै', 'to': '–', 'Nothing listed this month.': 'यो महिना केही छैन।',
   'Public holiday': 'सार्वजनिक बिदा', 'Holiday for some': 'केहीलाई बिदा', 'GAP event': 'GAP इभेन्ट', 'Campus and exams': 'क्याम्पस र परीक्षा', 'Festival': 'चाडपर्व', 'Special day': 'विशेष दिन',
   'Festival dates can change. Eid and a few other days are decided closer to the time, so check the official notice.': 'चाडपर्वको मिति फेरिन सक्छ। इद लगायत केही दिनको मिति पछि मात्र तोकिन्छ, त्यसैले आधिकारिक सूचना हेर्नुहोस्।',
