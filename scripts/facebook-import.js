@@ -42,7 +42,7 @@ async function main(deps) {
   console.log(`${result.added} new posts`);
   // "Run workflow" by hand also tries the AI key on a made-up post. Nothing is saved.
   if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
-    if (!process.env.GEMINI_API_KEY) console.log('AI test: GEMINI_API_KEY is not set');
+    if (!process.env.GROQ_API_KEY && !process.env.GEMINI_API_KEY) console.log('AI test: no AI key is set');
     else {
       try {
         const s = await summarize('GAP Pulchowk is organising a futsal tournament for all members on 2 January 2027 at 7 AM. Come and support your team! #GAP', new Date().toISOString());
