@@ -105,6 +105,7 @@ const GREETING = /(हार्दिक|मंगलमय|मङ्गलम�
 const nepali = v => /[\u0900-\u097F]/.test(v);
 function review(s, message, posted) {
   if (!s) return s;
+  s = { ...s, event_date: s.event_date.slice(0, 10) }; // it may add the time
   const known = new Set((digits(message).match(/\d+/g) || []).map(Number));
   const used = digits([s.title, s.title_ne, s.body, s.body_ne].join(' ')).match(/\d+/g) || [];
   const near = Math.abs(Date.parse(s.event_date) - Date.parse(posted)) < 366 * 24 * 3600_000; // a Nepali year is 57 years off

@@ -274,6 +274,7 @@ test('a summary with a number the post does not have stays hidden', () => {
   assert.equal(good.event_date, '');
   assert.equal(review({ ...s, title_ne: 'फोटो प्रतियोगिता २०८१' }, 'Photo contest 2026', '2026-11-17').is_event, false);
   assert.equal(review(s, 'Photo contest on 17 Nov 2026', '2026-11-10').event_date, '2026-11-17');
+  assert.equal(review({ ...s, event_date: '2026-11-17T07:00:00' }, 'Photo contest on 17 Nov 2026', '2026-11-10').event_date, '2026-11-17');
   assert.equal(review({ ...s, event_date: '2083-02-05' }, 'Photo contest 2026, Jestha 5', '2026-11-10').event_date, '');
   assert.equal(review(s, 'Photo contest 2026. Happy Tihar!', '2026-11-10').is_event, false);
 });
