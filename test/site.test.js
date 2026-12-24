@@ -264,3 +264,14 @@ test('the Nepali calendar matches known dates', () => {
   const day = iso => a.months.flatMap(m => m.weeks.flat()).find(c => c?.iso === iso).on.map(o => o.kind);
   assert.deepStrictEqual([day('2026-11-30'), day('2026-12-01'), day('2027-03-26'), day('2027-03-29')], [[], ['class'], ['class', 'academic'], ['exam']], 'Mangsir 15 to Chaitra 12, exams from Chaitra 15');
 });
+
+test('a summary with a number the post does not have stays hidden', () => {
+  const { review } = require('../src/facebook');
+  const s = { is_event: true, title: 'Photo contest 2026', title_ne: 'फोटो प्रतियोगिता २०२६', body: 'x', body_ne: 'romanized', event_date: '2026-11-17' };
+  const good = review(s, 'Photo contest 2026, no: 04');
+  assert.equal(good.is_event, true);
+  assert.equal(good.body_ne, '');
+  assert.equal(good.event_date, '');
+  assert.equal(review({ ...s, title_ne: 'फोटो प्रतियोगिता २०८१' }, 'Photo contest 2026').is_event, false);
+  assert.equal(review(s, 'Photo contest on 17 Nov 2026').event_date, '2026-11-17');
+});

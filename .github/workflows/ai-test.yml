@@ -1,0 +1,14 @@
+name: AI test
+on: { push: { branches: [ai-test] } }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: node tmp/t.js
+        env: { LOCAL_AI: 'gemma4:12b', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}' }

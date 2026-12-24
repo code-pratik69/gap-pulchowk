@@ -65,10 +65,8 @@ Repository सार्वजनिक छ, त्यसैले Hidden रा�
 नयाँ वर्षका लागि `content/calendar/2084.json` चाहिन्छ (वैशाख १ को AD मिति, १२ महिनाका दिन र बिदा)।
 
 ## निःशुल्क फेसबुक अटोमेसन
-`.github/workflows/facebook.yml` ले करिब १५ मिनेटमा एकपटक पेज जाँच्छ। चलाउन Settings > Secrets and variables > Actions मा दुई secret चाहिन्छ:
-- `GROQ_API_KEY`: https://console.groq.com/keys बाट, निःशुल्क, कार्ड चाहिँदैन (यो भए `GEMINI_API_KEY` चाहिँदैन)
-- वा `MISTRAL_API_KEY`: https://console.mistral.ai बाट, निःशुल्क, फोन नम्बर चाहिन्छ, कार्ड चाहिँदैन
-- `GEMINI_API_KEY`: https://aistudio.google.com/apikey बाट, निःशुल्क, कार्ड चाहिँदैन
+`.github/workflows/facebook.yml` ले करिब १५ मिनेटमा एकपटक पेज जाँच्छ। चलाउन Settings > Secrets and variables > Actions मा एउटा secret चाहिन्छ:
+- AI को लागि कुनै key चाहिँदैन: नयाँ पोस्ट आएपछि `gemma4:12b` GitHub कै मेसिनमा चल्छ (`GROQ_API_KEY` राखे त्यो चल्छ)
 - `FB_PAGE_TOKEN`: पेजको एडमिनले तल "Facebook जोड्ने" अनुसार निकालेको Page token
 
 जोडेपछि हालिएका पोस्ट मात्र आउँछन्। AI ले शुभकामना मात्र ठानेको पोस्ट Hidden भएर बस्छ।
