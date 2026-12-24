@@ -11,6 +11,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     env:
       READY: ${{ secrets.FB_PAGE_TOKEN != '' }}
     steps:
@@ -29,8 +30,7 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LOCAL_AI: gemma4:12b # free and needs no key: runs on GitHub's machine, only when there is a new post
       # Runs after a partly failed import too, so that finished posts are kept
       - if: always() && env.READY == 'true'
         env:

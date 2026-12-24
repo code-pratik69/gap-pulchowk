@@ -41,7 +41,7 @@ async function main(deps) {
   }
   console.log(`${result.added} new posts`);
   // "Run workflow" by hand also tries the AI key on a made-up post. Nothing is saved.
-  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && !result.added) {
     if (!aiReady()) console.log('AI test: no AI key is set');
     else {
       try {
