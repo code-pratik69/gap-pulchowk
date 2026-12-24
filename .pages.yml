@@ -217,4 +217,5 @@ content:
       - { name: email, type: string, label: "Email" }
       - { name: facebook, type: string, label: "Facebook page link" }
       - { name: instagram, type: string, label: "Instagram link" }
+      - { name: form_key, type: string, label: "Contact form key from web3forms.com (empty: only email and Messenger buttons)" }
       - { name: google_verification, type: string, label: "Google Search Console code, do not remove" }

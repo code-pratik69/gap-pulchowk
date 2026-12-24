@@ -12,11 +12,27 @@
       </div>
     <% }) %>
   </div>
-  <% if (isStatic) { %>
+  <% const messenger = (s.facebook || '').match(/^https:\/\/(?:www\.|m\.)?facebook\.com\/([\w.]+)\/?$/);
+     const formKey = /^[0-9a-f-]{36}$/i.test((s.form_key || '').trim()) ? s.form_key.trim() : '';
+     if (isStatic && formKey) { %>
+  <form method="post" action="https://api.web3forms.com/submit" class="stack">
+    <h2><%= t('Send a message') %></h2>
+    <p class="notice sent" id="sent" role="status"><%= t('Message sent. Thank you.') %></p>
+    <input type="hidden" name="access_key" value="<%= formKey %>">
+    <input type="hidden" name="subject" value="New message from the GAP Pulchowk website">
+    <input type="hidden" name="from_name" value="GAP Pulchowk website">
+    <input type="hidden" name="redirect" value="<%= abs(u('/contact')) %>#sent">
+    <label><%= t('Name') %><input name="name" required maxlength="100" autocomplete="name"></label>
+    <label><%= t('Phone or email') %><input name="contact" required maxlength="150"></label>
+    <label><%= t('Message') %><textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <div class="buttons"><button class="button"><%= t('Send message') %></button><% if (messenger) { %><a class="button ghost" href="https://m.me/<%= messenger[1] %>" rel="noopener">Messenger</a><% } %></div>
+  </form>
+  <% } else if (isStatic) { %>
     <div class="invite">
       <h2><%= t('Send a message') %></h2>
-      <p><%= t('Write to us by email or on our Facebook page.') %></p>
-      <p class="buttons"><% if (s.email) { %><a class="button" href="mailto:<%= s.email %>"><%= t('Send an email') %></a><% } %><% if (s.facebook) { %><a class="button ghost" href="<%= s.facebook %>" rel="noopener">Facebook</a><% } %></p>
+      <p><%= t('Write to us by email or on Messenger.') %></p>
+      <p class="buttons"><% if (s.email) { %><a class="button" href="mailto:<%= s.email %>"><%= t('Send an email') %></a><% } %><% if (messenger) { %><a class="button ghost" href="https://m.me/<%= messenger[1] %>" rel="noopener">Messenger</a><% } else if (s.facebook) { %><a class="button ghost" href="<%= s.facebook %>" rel="noopener">Facebook</a><% } %></p>
     </div>
   <% } else { %>
   <form method="post" action="<%= u('/contact') %>" class="stack">

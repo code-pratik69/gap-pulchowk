@@ -29,7 +29,7 @@ const ne = {
   // Admin
   'GAP admin': 'GAP एडमिन', 'Admin login': 'एडमिन लगइन', 'Username': 'युजरनेम', 'Password': 'पासवर्ड', 'Log in': 'लगइन', 'Log out': 'लगआउट',
   'Dashboard': 'ड्यासबोर्ड', 'Messages': 'सन्देशहरू', 'Site settings': 'साइट सेटिङ', 'Account': 'खाता', 'View site': 'साइट हेर्नुहोस्',
-  'Write to us by email or on our Facebook page.': 'इमेल वा फेसबुक पेजबाट हामीलाई लेख्नुहोस्।', 'Send an email': 'इमेल पठाउने',
+  'Write to us by email or on Messenger.': 'इमेल वा मेसेन्जरबाट हामीलाई लेख्नुहोस्।', 'Send an email': 'इमेल पठाउने',
   'Calendar': 'पात्रो', 'Nepali calendar': 'नेपाली पात्रो', 'Public holidays, festivals and GAP events in one place.': 'सार्वजनिक बिदा, चाडपर्व र GAP का इभेन्ट एकै ठाउँमा।',
   'Today': 'आज', 'Months': 'महिना', 'Previous month': 'अघिल्लो महिना', 'Next month': 'अर्को महिना',
   'Coming up': 'अब आउँदै', 'to': '–', 'Nothing listed this month.': 'यो महिना केही छैन।',

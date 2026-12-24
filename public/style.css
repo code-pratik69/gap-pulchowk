@@ -220,6 +220,7 @@ input,select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);b
 .contact a{overflow-wrap:anywhere}
 .row{border-top:1px solid var(--line);padding:12px 0}
 .hp{position:absolute;left:-9999px}
+.notice.sent:not(:target){display:none}
 .notice{background:var(--lime);border-radius:8px;padding:10px 14px}
 .undo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:16px}
 .notice.bad{background:#fbe1d8}
