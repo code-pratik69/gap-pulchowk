@@ -83,33 +83,46 @@ function startLocal() {
   localReady = true;
 }
 const chatService = () => CHAT.find(x => process.env[x.key]);
-async function chat({ name, key, url, options }, content) {
+async function chat({ name, key, url, options }, content, system = PROMPT, schema = SCHEMA) {
   if (key === 'LOCAL_AI') startLocal();
   const res = await fetch(url, {
     method: 'POST', signal: AbortSignal.timeout(key === 'LOCAL_AI' ? 280_000 : 60_000),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env[key]}` },
-    body: JSON.stringify({ ...options, messages: [{ role: 'system', content: PROMPT }, { role: 'user', content }],
-      response_format: { type: 'json_schema', json_schema: { name: 'event', strict: true, schema: SCHEMA } } }),
+    body: JSON.stringify({ ...options, messages: [{ role: 'system', content: system }, { role: 'user', content }],
+      response_format: { type: 'json_schema', json_schema: { name: 'event', strict: true, schema } } }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`${name}: ${data.error?.message || data.message || res.status}`);
   const c = data.choices?.[0];
   if (c?.finish_reason !== 'stop') return null;
   const s = JSON.parse(c.message.content);
-  return SCHEMA.required.every(k => typeof s[k] === (k === 'is_event' ? 'boolean' : 'string')) ? s : null;
+  return schema.required.every(k => typeof s[k] === (k === 'is_event' ? 'boolean' : 'string')) ? s : null;
 }
 
 // Small models slip now and then. A number the post does not have keeps the entry hidden, for an admin to check.
 const digits = v => v.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966);
-function review(s, message) {
+const GREETING = /(हार्दिक|मंगलमय|मङ्गलमय)[^।\n]{0,40}शुभकामना|\bhappy (new year|dashain|tihar|chhath|holi|teej|lhosar)\b/i;
+const nepali = v => /[\u0900-\u097F]/.test(v);
+function review(s, message, posted) {
   if (!s) return s;
   const known = new Set((digits(message).match(/\d+/g) || []).map(Number));
   const used = digits([s.title, s.title_ne, s.body, s.body_ne].join(' ')).match(/\d+/g) || [];
-  const nepali = v => (/[\u0900-\u097F]/.test(v) ? v : '');
-  return { ...s, is_event: s.is_event && used.every(n => known.has(Number(n))), title_ne: nepali(s.title_ne), body_ne: nepali(s.body_ne),
-    event_date: known.has(Number(s.event_date.slice(8, 10))) ? s.event_date : '' };
+  const near = Math.abs(Date.parse(s.event_date) - Date.parse(posted)) < 366 * 24 * 3600_000; // a Nepali year is 57 years off
+  return { ...s, is_event: s.is_event && !GREETING.test(message) && used.every(n => known.has(Number(n))),
+    title_ne: nepali(s.title_ne) ? s.title_ne : '', body_ne: nepali(s.body_ne) ? s.body_ne : '',
+    event_date: near && known.has(Number(s.event_date.slice(8, 10))) ? s.event_date : '' };
 }
-const summarize = async (message, created) => review(await askAI(message, created), message);
+const NEPALI = { type: 'object', additionalProperties: false, required: ['title_ne', 'body_ne'],
+  properties: { title_ne: text('शीर्षक, देवनागरी लिपिमा'), body_ne: text('विवरण, देवनागरी लिपिमा') } };
+async function summarize(message, posted) {
+  const s = await askAI(message, posted);
+  // The small model sometimes writes Nepali in Latin letters, so it is asked once more for the Nepali alone
+  if (s && chatService() && !(nepali(s.title_ne) && nepali(s.body_ne))) {
+    Object.assign(s, await chat(chatService(), `Title: ${s.title}\nBody: ${s.body}`,
+      'तलको शीर्षक र विवरणलाई स्वाभाविक नेपालीमा अनुवाद गर्नुहोस्। देवनागरी लिपिमा मात्र लेख्नुहोस्। अङ्क र वर्ष नबदल्नुहोस्, केही नथप्नुहोस्।', NEPALI));
+  }
+  return review(s, message, posted);
+}
 
 let client;
 async function askAI(message, created) {

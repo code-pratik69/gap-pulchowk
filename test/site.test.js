@@ -268,10 +268,12 @@ test('the Nepali calendar matches known dates', () => {
 test('a summary with a number the post does not have stays hidden', () => {
   const { review } = require('../src/facebook');
   const s = { is_event: true, title: 'Photo contest 2026', title_ne: 'फोटो प्रतियोगिता २०२६', body: 'x', body_ne: 'romanized', event_date: '2026-11-17' };
-  const good = review(s, 'Photo contest 2026, no: 04');
+  const good = review(s, 'Photo contest 2026, no: 04', '2026-11-17');
   assert.equal(good.is_event, true);
   assert.equal(good.body_ne, '');
   assert.equal(good.event_date, '');
-  assert.equal(review({ ...s, title_ne: 'फोटो प्रतियोगिता २०८१' }, 'Photo contest 2026').is_event, false);
-  assert.equal(review(s, 'Photo contest on 17 Nov 2026').event_date, '2026-11-17');
+  assert.equal(review({ ...s, title_ne: 'फोटो प्रतियोगिता २०८१' }, 'Photo contest 2026', '2026-11-17').is_event, false);
+  assert.equal(review(s, 'Photo contest on 17 Nov 2026', '2026-11-10').event_date, '2026-11-17');
+  assert.equal(review({ ...s, event_date: '2083-02-05' }, 'Photo contest 2026, Jestha 5', '2026-11-10').event_date, '');
+  assert.equal(review(s, 'Photo contest 2026. Happy Tihar!', '2026-11-10').is_event, false);
 });
