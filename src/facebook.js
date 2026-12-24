@@ -12,7 +12,7 @@ const state = key => get('SELECT value FROM settings WHERE key = ?', `fb_${key}`
 const setState = (key, value) => run('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', `fb_${key}`, value);
 
 const facebookReady = () => !!process.env.FB_PAGE_TOKEN;
-const aiReady = () => !!(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY);
+const aiReady = () => !!(chatService() || process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY);
 
 async function graph(path, fetcher) {
   const res = await fetcher(`${GRAPH}/${path}`, {
@@ -67,17 +67,23 @@ async function gemini(content) {
   return SCHEMA.required.every(k => typeof s[k] === (k === 'is_event' ? 'boolean' : 'string')) ? s : null;
 }
 
-// Groq has a free tier without a card (about 8,000 tokens a minute, so long posts are cut). It is used first when GROQ_API_KEY is set.
-async function groq(content) {
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+// Groq and Mistral both have a free tier without a card. The first key that is set is used, before Gemini.
+const CHAT = [
+  { name: 'Groq', key: 'GROQ_API_KEY', url: 'https://api.groq.com/openai/v1/chat/completions',
+    options: { model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b', reasoning_effort: 'low', max_completion_tokens: 3000 } },
+  { name: 'Mistral', key: 'MISTRAL_API_KEY', url: 'https://api.mistral.ai/v1/chat/completions',
+    options: { model: process.env.MISTRAL_MODEL || 'mistral-small-latest', max_tokens: 3000 } },
+];
+const chatService = () => CHAT.find(x => process.env[x.key]);
+async function chat({ name, key, url, options }, content) {
+  const res = await fetch(url, {
     method: 'POST', signal: AbortSignal.timeout(60_000),
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-    body: JSON.stringify({ model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b', reasoning_effort: 'low', max_completion_tokens: 3000,
-      messages: [{ role: 'system', content: PROMPT }, { role: 'user', content }],
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env[key]}` },
+    body: JSON.stringify({ ...options, messages: [{ role: 'system', content: PROMPT }, { role: 'user', content }],
       response_format: { type: 'json_schema', json_schema: { name: 'event', strict: true, schema: SCHEMA } } }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Groq: ${data.error?.message || res.status}`);
+  if (!res.ok) throw new Error(`${name}: ${data.error?.message || data.message || res.status}`);
   const c = data.choices?.[0];
   if (c?.finish_reason !== 'stop') return null;
   const s = JSON.parse(c.message.content);
@@ -86,7 +92,8 @@ async function groq(content) {
 
 let client;
 async function summarize(message, created) {
-  if (process.env.GROQ_API_KEY) return groq(`Posted on ${created}\n<post>\n${message.slice(0, 5000)}\n</post>`);
+  // Groq allows about 8,000 tokens a minute, so long posts are cut
+  if (chatService()) return chat(chatService(), `Posted on ${created}\n<post>\n${message.slice(0, 5000)}\n</post>`);
   if (process.env.GEMINI_API_KEY) return gemini(`Posted on ${created}\n<post>\n${message.slice(0, 12_000)}\n</post>`);
   const Anthropic = require('@anthropic-ai/sdk');
   client ||= new Anthropic({ timeout: 60_000, maxRetries: 2 });
@@ -159,4 +166,4 @@ function start() {
   setInterval(() => sync(), minutes * 60_000).unref();
 }
 
-module.exports = { sync, summarize, start, status: () => ({ facebook: facebookReady(), ai: aiReady(), lastRun: state('last_run'), lastError: state('last_error') }) };
+module.exports = { sync, summarize, aiReady, start, status: () => ({ facebook: facebookReady(), ai: aiReady(), lastRun: state('last_run'), lastError: state('last_error') }) };

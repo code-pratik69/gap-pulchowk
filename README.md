@@ -67,6 +67,7 @@ Repository सार्वजनिक छ, त्यसैले Hidden रा�
 ## निःशुल्क फेसबुक अटोमेसन
 `.github/workflows/facebook.yml` ले करिब १५ मिनेटमा एकपटक पेज जाँच्छ। चलाउन Settings > Secrets and variables > Actions मा दुई secret चाहिन्छ:
 - `GROQ_API_KEY`: https://console.groq.com/keys बाट, निःशुल्क, कार्ड चाहिँदैन (यो भए `GEMINI_API_KEY` चाहिँदैन)
+- वा `MISTRAL_API_KEY`: https://console.mistral.ai बाट, निःशुल्क, फोन नम्बर चाहिन्छ, कार्ड चाहिँदैन
 - `GEMINI_API_KEY`: https://aistudio.google.com/apikey बाट, निःशुल्क, कार्ड चाहिँदैन
 - `FB_PAGE_TOKEN`: पेजको एडमिनले तल "Facebook जोड्ने" अनुसार निकालेको Page token
 
