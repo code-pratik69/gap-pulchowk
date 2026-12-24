@@ -114,7 +114,9 @@ async function doSync(overrides) {
   const errors = [];
   try {
     if (!state('since')) setState('since', new Date().toISOString());
-    const page = await graph('me?fields=id', deps.fetch);
+    // Only pages have a category: a personal token fails here, so nobody's own posts are ever imported
+    const page = await graph('me?fields=id,name,category', deps.fetch);
+    console.log(`Connected to: ${page.name}`);
     const feed = await graph(`me/feed?fields=${FIELDS}&limit=50`, deps.fetch);
     const since = new Date(state('since'));
     const fresh = (feed.data || []).filter(p => p.from?.id === page.id && p.is_published !== false
