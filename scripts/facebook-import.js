@@ -8,7 +8,7 @@ if (!process.env.FB_PAGE_TOKEN) { console.log('FB_PAGE_TOKEN is not set yet, not
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'gap-fb-'));
 process.env.SEED = '0';
 const { all, run, UPLOAD_DIR } = require('../src/db');
-const { sync } = require('../src/facebook');
+const { sync, summarize } = require('../src/facebook');
 
 const CONTENT = process.env.CONTENT_DIR || path.join(__dirname, '..', 'content');
 const STATE = path.join(CONTENT, 'facebook.json');
@@ -40,6 +40,16 @@ async function main(deps) {
     fs.writeFileSync(STATE, `${JSON.stringify({ since, checked: new Date().toISOString(), seen }, null, 2)}\n`);
   }
   console.log(`${result.added} new posts`);
+  // "Run workflow" by hand also tries the AI key on a made-up post. Nothing is saved.
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+    if (!process.env.GEMINI_API_KEY) console.log('AI test: GEMINI_API_KEY is not set');
+    else {
+      try {
+        const s = await summarize('GAP Pulchowk is organising a futsal tournament for all members on 2 January 2027 at 7 AM. Come and support your team! #GAP', new Date().toISOString());
+        console.log('AI test:', s ? JSON.stringify(s) : 'no usable answer');
+      } catch (e) { console.log('AI test failed:', e.message); process.exitCode = 1; }
+    }
+  }
   if (result.errors.length) process.exitCode = 1; // GitHub then emails the owner
 }
 module.exports = main;

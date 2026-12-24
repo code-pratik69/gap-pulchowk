@@ -118,6 +118,7 @@ async function doSync(overrides) {
     const page = await graph('me?fields=id,name,category', deps.fetch);
     console.log(`Connected to: ${page.name}`);
     const feed = await graph(`me/feed?fields=${FIELDS}&limit=50`, deps.fetch);
+    console.log(`Recent posts it can read: ${feed.data?.length || 0}, by the page itself: ${(feed.data || []).filter(p => p.from?.id === page.id).length}`);
     const since = new Date(state('since'));
     const fresh = (feed.data || []).filter(p => p.from?.id === page.id && p.is_published !== false
       && new Date(p.created_time) >= since && !get('SELECT 1 FROM fb_seen WHERE fb_id = ?', p.id));
@@ -140,4 +141,4 @@ function start() {
   setInterval(() => sync(), minutes * 60_000).unref();
 }
 
-module.exports = { sync, start, status: () => ({ facebook: facebookReady(), ai: aiReady(), lastRun: state('last_run'), lastError: state('last_error') }) };
+module.exports = { sync, summarize, start, status: () => ({ facebook: facebookReady(), ai: aiReady(), lastRun: state('last_run'), lastError: state('last_error') }) };
